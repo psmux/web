@@ -1,19 +1,19 @@
 {
-  "stars": 3913,
-  "forks": 274,
-  "contributors": 55,
+  "stars": 3915,
+  "forks": 276,
+  "contributors": 56,
   "topContributors": [
     {
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2099
+      "contributions": 2227
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 193
+      "contributions": 220
     },
     {
       "login": "computersrmyfriends",
@@ -52,15 +52,15 @@
       "contributions": 15
     },
     {
-      "login": "tscodeplus",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/216669548?v=4",
-      "url": "https://github.com/tscodeplus",
-      "contributions": 13
-    },
-    {
       "login": "krhougs",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1382065?v=4",
       "url": "https://github.com/krhougs",
+      "contributions": 13
+    },
+    {
+      "login": "tscodeplus",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/216669548?v=4",
+      "url": "https://github.com/tscodeplus",
       "contributions": 13
     },
     {
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 41,
-  "companiesRepresented": 647,
+  "issues": 45,
+  "companiesRepresented": 645,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -226,11 +226,6 @@
     {
       "name": "hasmeni",
       "count": 1
-    },
-    {
-      "name": "Averin",
-      "count": 1,
-      "logoUrl": "https://www.google.com/s2/favicons?domain=averin.com&sz=128"
     },
     {
       "name": "Matrixworks",
@@ -534,6 +529,10 @@
       "count": 1,
       "logo": "visa",
       "logoUrl": "https://cdn.simpleicons.org/visa/ffffff"
+    },
+    {
+      "name": "Wiener lab.",
+      "count": 1
     }
   ],
   "universities": 91,
@@ -883,50 +882,50 @@
     },
     {
       "month": "2026-02",
-      "total": 243
+      "total": 242
     },
     {
       "month": "2026-03",
-      "total": 827
+      "total": 826
     },
     {
       "month": "2026-04",
-      "total": 1577
+      "total": 1575
     },
     {
       "month": "2026-05",
-      "total": 2265
+      "total": 2263
     },
     {
       "month": "2026-06",
-      "total": 2704
+      "total": 2702
     },
     {
       "month": "2026-07",
-      "total": 3081
+      "total": 3079
     },
     {
       "month": "2026-08",
-      "total": 3362
+      "total": 3360
     },
     {
       "month": "2026-09",
-      "total": 3557
+      "total": 3555
     },
     {
       "month": "2026-10",
-      "total": 3769
+      "total": 3767
     },
     {
       "month": "2026-11",
-      "total": 3913
+      "total": 3915
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9896,
+      "followers": 9898,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -934,7 +933,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 5954,
+      "followers": 6038,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -942,7 +941,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4829,
+      "followers": 4834,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -950,7 +949,7 @@
     {
       "login": "pcaversaccio",
       "name": "sudo rm -rf --no-preserve-root /",
-      "followers": 2193,
+      "followers": 2196,
       "title": "𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝐰𝐡𝐚𝐭'𝐬 𝐧𝐞𝐱𝐭.",
       "company": "",
       "highlight": false
@@ -982,7 +981,7 @@
     {
       "login": "tarikguney",
       "name": "Tarik Guney",
-      "followers": 1426,
+      "followers": 1428,
       "title": "Principal Engineering Manager at @microsoft",
       "company": "microsoft",
       "highlight": false
@@ -998,7 +997,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 997,
+      "followers": 1005,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1006,7 +1005,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 900,
+      "followers": 897,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1014,7 +1013,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 895,
+      "followers": 894,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1022,7 +1021,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 837,
+      "followers": 829,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1038,7 +1037,7 @@
     {
       "login": "satoruhiga",
       "name": "Satoru Higa",
-      "followers": 756,
+      "followers": 755,
       "title": "GitHub Developer",
       "company": "backspacetokyo",
       "highlight": false
@@ -1046,7 +1045,7 @@
     {
       "login": "dualface",
       "name": "dualface",
-      "followers": 753,
+      "followers": 754,
       "title": "20+ yrs in open source. Now building apps & games with an army of AI agents · Quick apps, kander & more OSS @ github.com",
       "company": "",
       "highlight": false
@@ -1062,7 +1061,7 @@
     {
       "login": "prabirshrestha",
       "name": "Prabir Shrestha",
-      "followers": 736,
+      "followers": 735,
       "title": "GitHub Developer",
       "company": "Microsoft",
       "highlight": false
@@ -1285,7 +1284,6 @@
     {
       "repo": "ThomasMichon/copilot-extensions",
       "issues": [
-        "#13753",
         "#4102",
         "#13050",
         "#4564",
@@ -1297,7 +1295,6 @@
         "#2619",
         "#10879",
         "#13062",
-        "#10840",
         "#10841",
         "#10836",
         "#10833",
@@ -1305,9 +1302,10 @@
         "#5898",
         "#14325",
         "#8490",
-        "#4417"
+        "#4417",
+        "#13753"
       ],
-      "context": "agent-worktrees: preserve psmux.exe image name during in-place upgrades"
+      "context": "agent-worktrees: scope tmux/psmux configuration to worktree sessions; do not modify global config"
     },
     {
       "repo": "takushio2525/tako",
@@ -1322,13 +1320,13 @@
         "#1594",
         "#842",
         "#1538",
-        "#730",
         "#519",
         "#937",
+        "#730",
         "#647",
         "#628",
-        "#1073",
-        "#467"
+        "#467",
+        "#1073"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
     },
@@ -1432,19 +1430,23 @@
       "context": "Zellij backend natively on Windows"
     },
     {
-      "repo": "savoy9/tackle",
+      "repo": "JonathanRosado/duet-agents",
       "issues": [
-        "#88",
-        "#12",
-        "#62"
+        "#13",
+        "#16",
+        "#21"
       ],
-      "context": "opening an old agent session doesn't work."
+      "context": "Windows: port native session pairing and rejoin to PowerShell/psmux"
     }
   ],
   "dotfilesRepos": [
     {
       "repo": "nathanielvarona/dotfiles",
       "detail": ".psmux.ps1"
+    },
+    {
+      "repo": "kayhaowu/claude-code-toolkit",
+      "detail": "psmux.conf"
     },
     {
       "repo": "zer0ken/xmux",
@@ -1507,8 +1509,16 @@
       "detail": "psmux.conf"
     },
     {
+      "repo": "ptquang2000/.dotfiles",
+      "detail": "psmux.conf"
+    },
+    {
       "repo": "dduyanhhoang/dotfiles",
       "detail": ".psmux.conf"
+    },
+    {
+      "repo": "jamierpond/.config",
+      "detail": "psmux.conf"
     },
     {
       "repo": "1ocate/dotfiles",
@@ -1525,18 +1535,6 @@
     {
       "repo": "pieberrykinnie/.psmux.conf",
       "detail": ".psmux.conf"
-    },
-    {
-      "repo": "eXpandFramework/Reactive.XAF",
-      "detail": "AGENTS.md"
-    },
-    {
-      "repo": "bmad-code-org/bmad-loop",
-      "detail": "AGENTS.md"
-    },
-    {
-      "repo": "stonetorch/wt-zsh-fastlauncher",
-      "detail": "AGENTS.md"
     }
   ],
   "dotfilesReferences": 24,
@@ -1564,7 +1562,7 @@
       "lat": 35.7,
       "lng": 139.7,
       "label": "Tokyo",
-      "detail": "70 developers · backspacetokyo, Peking University, Sakane Dev Studio",
+      "detail": "71 developers · backspacetokyo, Peking University, Sakane Dev Studio",
       "size": "lg",
       "country": "Japan",
       "continent": "Asia",
@@ -1574,7 +1572,7 @@
       "lat": 51.2,
       "lng": 10.4,
       "label": "Germany",
-      "detail": "41 developers · Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V., Linkboosting.com, Techland GmbH",
+      "detail": "42 developers · Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V., Linkboosting.com, Techland GmbH",
       "size": "lg",
       "country": "Germany",
       "continent": "Europe"
@@ -1629,7 +1627,7 @@
       "lat": -14.2,
       "lng": -51.9,
       "label": "Brazil",
-      "detail": "30 developers · Averin, Software Engineer, Personal",
+      "detail": "30 developers · Software Engineer, Personal, Sertrading",
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
@@ -1684,7 +1682,7 @@
       "lat": 47.6,
       "lng": -122.3,
       "label": "Seattle",
-      "detail": "20 developers · Microsoft, Meta, University of Washington",
+      "detail": "21 developers · Microsoft, Meta, University of Washington",
       "size": "lg",
       "country": "United States",
       "continent": "North America",
@@ -1720,15 +1718,6 @@
       "continent": "Europe"
     },
     {
-      "lat": 30.6,
-      "lng": -96.3,
-      "label": "Texas",
-      "detail": "16 developers · energyworldnet, Trading & Commodities, Nutiliti",
-      "size": "lg",
-      "country": "United States",
-      "continent": "North America"
-    },
-    {
       "lat": 51.5,
       "lng": -0.1,
       "label": "London",
@@ -1747,10 +1736,29 @@
       "continent": "North America"
     },
     {
+      "lat": 30.6,
+      "lng": -96.3,
+      "label": "Texas",
+      "detail": "15 developers · energyworldnet, Trading & Commodities, Nutiliti",
+      "size": "lg",
+      "country": "United States",
+      "continent": "North America"
+    },
+    {
+      "lat": 55.8,
+      "lng": 37.6,
+      "label": "Moscow",
+      "detail": "15 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
+      "size": "lg",
+      "country": "Russia",
+      "continent": "Europe",
+      "color": "#fbbf24"
+    },
+    {
       "lat": 40.4,
       "lng": -3.7,
       "label": "Madrid",
-      "detail": "15 developers · Innomerics, Marfeel, wannme",
+      "detail": "15 developers · Innomerics, Marfeel, Protur Hotels",
       "size": "lg",
       "country": "Spain",
       "continent": "Europe"
@@ -1793,16 +1801,6 @@
       "continent": "Europe"
     },
     {
-      "lat": 55.8,
-      "lng": 37.6,
-      "label": "Moscow",
-      "detail": "14 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
-      "size": "lg",
-      "country": "Russia",
-      "continent": "Europe",
-      "color": "#fbbf24"
-    },
-    {
       "lat": 56.1,
       "lng": -106.3,
       "label": "Canada",
@@ -1810,6 +1808,15 @@
       "size": "lg",
       "country": "Canada",
       "continent": "North America"
+    },
+    {
+      "lat": 21.0,
+      "lng": 105.9,
+      "label": "Vietnam",
+      "detail": "13 developers · Anphabe JSC, Full Stack .NET, KMS Technology",
+      "size": "lg",
+      "country": "Vietnam",
+      "continent": "Asia"
     },
     {
       "lat": 59.9,
@@ -1837,15 +1844,6 @@
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
-    },
-    {
-      "lat": 21.0,
-      "lng": 105.9,
-      "label": "Vietnam",
-      "detail": "12 developers · Anphabe JSC, Full Stack .NET, KMS Technology",
-      "size": "lg",
-      "country": "Vietnam",
-      "continent": "Asia"
     },
     {
       "lat": 48.9,
@@ -1994,5 +1992,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-11-26T16:35:42Z"
+  "lastUpdated": "2026-11-30T18:41:25Z"
 }

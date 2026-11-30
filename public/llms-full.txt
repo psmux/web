@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-11-26 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-11-30 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -554,7 +554,7 @@ psmux brings the tmux feature set to Windows natively: sessions that outlive the
 - Multiple windows with clickable status-bar tabs
 - Session management: detach (`Prefix + d`) and reattach from anywhere
 - 5 layouts: even-horizontal, even-vertical, main-horizontal, main-vertical, tiled
-- **Floating panes** : `new-pane` (`newp`) creates a pane that floats above the tiled layout, positioned with `-X`/`-Y`, sized with `-x`/`-y`, titled with `-T`, bordered with `-B`, and movable and resizable with the mouse. See [scripting.md](scripting.md)
+- **Floating panes** : `new-pane` (`newp`) creates a pane that floats above the tiled layout, positioned with `-X`/`-Y`, sized with `-x`/`-y`, titled with `-T`, bordered with `-B`. With the mouse, a click makes it the active pane, its top border moves it, and its other edges and corners resize it, as in tmux. See [scripting.md](scripting.md)
 - **Cross-session pane transfer** : `join-pane -s othersession:1.0` and `move-pane` move a live pane between two independent session servers. The real console stays put and its input and output are tunneled, so the running program never notices. See [scripting.md](scripting.md)
 
 ## Full Mouse Support
@@ -2331,6 +2331,12 @@ set -g default-shell nu
 set -g default-shell wsl
 ```
 
+**Behaviour change:** a command string given to `split-window`, `new-window`,
+`respawn-pane` or `display-popup` now runs through `default-shell` when it is set, as in tmux. A binding written
+in PowerShell syntax needs `default-shell pwsh` or an explicit `pwsh -Command`. With
+`default-shell` unset nothing changes. See
+[multi-shell.md](multi-shell.md#behaviour-change-commands-run-through-default-shell).
+
 You can also launch a window with a specific command without changing the default:
 
 ```powershell
@@ -3556,7 +3562,9 @@ set -g @kill-descendants off
 
 Notes:
 
-- This only affects panes whose shell exits on its own. Explicit `kill-pane`, `kill-window`, and `kill-session` always terminate the pane's full process tree.
+- This only affects panes whose shell exits on its own. Explicit `kill-pane`, `kill-window`, `kill-session` and `kill-server` always terminate the pane's full process tree.
+- It works the same whatever the pane's shell is (Windows PowerShell, or pwsh from the Store or an MSI). Up to psmux 3.4.0 it only worked from the Store pwsh: from any other shell the background children were ended anyway.
+- When the server itself goes away without a clean shutdown (it crashes, or is ended with Task Manager), psmux cannot run any code, so each pane's process tree ends with it, like a tmux server's panes getting SIGHUP. A program a pane started with `Start-Process` is part of that tree from Windows PowerShell and from an MSI pwsh, whatever `@kill-descendants` says. From the Store pwsh it is not: Windows starts it outside the pane's process tree, so it keeps running. A program that has to outlive a crashed server should be started detached on purpose, for example as a scheduled task or a service.
 - With `remain-on-exit on` the pane is kept instead of pruned, so no sweep happens either way until the pane is actually closed.
 - Recognized off values: `off`, `0`, `false`, `no`. Anything else, including unset, keeps the sweep enabled.
 
@@ -3714,6 +3722,13 @@ An override tells psmux how many columns your terminal draws a character in;
 it does not change how the terminal draws it. Set a width your terminal does
 not use, and psmux and the terminal disagree about where the rest of the line
 begins.
+
+On Windows 10 (build 19045) the inbox console host that runs a pane lays the
+text out by its own widths first and ends each row it fills with CR LF, so
+there an override moves the cells but not the row breaks: 15 `U+4E2D`, two
+columns to that host, still break after 10 with `U+4E2D=1`. With
+`PSMUX_CONPTY_DIR` the pane runs on OpenConsole, which passes the text on as
+written.
 
 It is an array option, as in tmux, and each entry is an element with its own
 index, `codepoint-widths[N]`:
@@ -5516,6 +5531,8 @@ The `#{window_zoomed_flag}` format variable is correctly maintained during zoom/
 
 `capture-pane -p` correctly outputs pane content to stdout, enabling scripts and integrations (including Claude Code agent team coordination) to read pane state.
 
+On Windows 10 (build 19045) the inbox console host ends a full row with CR LF instead of letting it wrap, so psmux never sees a wrapped line there: `capture-pane -J` joins nothing, and copy mode takes each row as a line of its own (end-of-line, start-of-line, the word motions and `select-word`), as tmux does with rows broken that way. With `PSMUX_CONPTY_DIR` the pane runs on OpenConsole, which wraps.
+
 ### Split Window Percentage
 
 `split-window -p <percent>` correctly creates splits at the specified percentage instead of defaulting to 50/50.
@@ -5556,9 +5573,13 @@ A command with no `-t` reaches the session with the most recent activity, the sa
 
 `send-keys -H 68 69` writes single bytes to the pane, byte exact. `send-paste` takes a base64 payload at the CLI, so multi line text with quotes and semicolons is delivered as one bracketed paste and can never be misread as a second command.
 
+On Windows 10 (build 19045) the inbox console host turns an LF inside a bracketed paste into CR before the program reads it, so `paste-buffer -p -r` hands the program CR there, where tmux keeps the LF. Without the brackets, `paste-buffer -r` keeps the LF. Through OpenConsole (`PSMUX_CONPTY_DIR`) the LF arrives inside the brackets too.
+
 ### UTF-8 and CJK Support
 
 Multi-byte UTF-8 characters (box-drawing, emoji, CJK text) render correctly in panes. Pasting CJK text no longer crashes the session. Japanese and Korean IME input is handled with minimal latency (the paste-detection heuristic was tuned to avoid misidentifying rapid IME bursts).
+
+On Windows 10 (build 19045) the inbox console host hands psmux some characters outside the Basic Multilingual Plane as U+FFFD when a program prints them in a long line (two of a line of 60 U+1F600, for instance), so the pane shows the replacement character for those. Through OpenConsole (`PSMUX_CONPTY_DIR`) every character arrives.
 
 Emoji clusters take the columns tmux gives them (#749). A ZWJ sequence such as a family, an emoji with a skin tone modifier, a flag spelled with two regional indicators, and a character followed by the variation selector U+FE0F each occupy one cell two columns wide, so `U+1F468 ZWJ U+1F469 ZWJ U+1F467 ZWJ U+1F466` moves the cursor two columns, not eight. The rules are tmux's `utf8_should_combine` (utf8-combined.c) and `screen_write_combine` (screen-write.c), including tmux's 32 byte limit on one cell, and command prompts count columns with the same rule. Windows Terminal, VS Code, JetBrains, WezTerm, Alacritty, ConEmu and conhost draw these sequences as one glyph too; mintty is the known outlier and draws the parts separately.
 
@@ -5827,6 +5848,7 @@ A program that sees `TMUX` set may wrap a sequence meant for the outer terminal 
 - **`on` and `all` forward the unescaped body raw to attached terminals.** `on` forwards from visible panes in the active window (respecting zoom), `all` from any pane of the session. The pane screen never interprets the body. Delivery is consume-once and survives frame coalescing; raw writes invalidate the client screen cache. A pane's own unwrapped notification OSCs (OSC 9, 99, 777, 9001) are never forwarded, as in tmux: wrap them in a passthrough. See [design/allow-passthrough-forwarding.md](design/allow-passthrough-forwarding.md) for bounds.
 - psmux keeps the option per server, not per window or pane as tmux does, and a change with `set -g allow-passthrough` applies to panes that already exist.
 - The inbox Windows console host can consume ST-terminated wrappers or unwrap their contents before psmux receives them. BEL-terminated OSC wrappers can arrive with their closing `ESC \` missing (#1026). psmux ends such a passthrough at the program's next escape sequence, or at text that follows the wrapped sequence's BEL, so the output after it is never swallowed. A passthrough still open after 5 seconds is ended at the next output, as tmux's parser returns to ground after 5 seconds.
+- The Windows 10 inbox console host (build 19045) unwraps every passthrough itself: it drops `ESC P` and the closing `ESC \`, prints `tmux;` as text, hands psmux an inner sequence that ends with BEL (or a CSI) ahead of the text, and drops one that ends with `ESC \`. psmux never sees the wrapper there, so `off` cannot drop it, and a wrapped OSC 52 that ends with BEL copies under the `set-clipboard` rules as an unwrapped one does. With `PSMUX_CONPTY_DIR` (OpenConsole) the wrapper reaches psmux as the program wrote it.
 - Control mode clients (`-CC`) get the wrapped sequence unwrapped in `%output` whatever the option says (#1026), since a control client is the outer terminal.
 
 ### `kill-server` with Multiple Sockets
@@ -5857,7 +5879,7 @@ To get tmux-style survival for intentionally backgrounded processes, opt out wit
 set -g @kill-descendants off
 ```
 
-Explicit `kill-pane`, `kill-window`, and `kill-session` always terminate the pane's full process tree regardless of this option. See the Dead Panes section in [configuration.md](configuration.md) for details.
+Explicit `kill-pane`, `kill-window`, `kill-session` and `kill-server` always terminate the pane's full process tree regardless of this option. If the server crashes, every pane's tree ends with it, as tmux's panes get SIGHUP; only a program started with `Start-Process` from the Store pwsh runs outside that tree and survives. See the Background Processes section in [configuration.md](configuration.md) for details.
 
 ### `default-terminal`: keep `xterm-256color` on Windows
 
@@ -6467,9 +6489,9 @@ psmux show-options -w -A -t s:one    # remain-on-exit* off
 - Menu items follow as `<label> <key> <command>` triples.
 
 **display-popup** (`popup`)
-- Boolean: `-E` (close when the command exits, which is already the default), `-K` (keep the popup open after the command exits), `-B` (no border: the command gets the whole `-w` by `-h` area), `-C` (close the open popup)
+- Boolean: `-E` (close when the command exits; given twice, `-EE`, only when it exits with 0; without it the popup stays open, and Escape or C-c closes it, at once without `-E` and after the command ends with it), `-k` (any key closes the popup once its command has exited), `-K` (psmux: keep the popup open after the command exits, even with `-E`), `-B` (no border: the command gets the whole `-w` by `-h` area), `-C` (close the open popup)
 - Value: `-w` (width, cells or a percentage), `-h` (height), `-d` or `-c` (start directory), `-T` (frame title, expanded as a format; without it the frame has no title), `-b` (border lines, any `popup-border-lines` value), `-S` (border style, over `popup-border-style`), `-s` (content style, over `popup-style`), `-e VAR=value` (environment for the popup command)
-- Consumed and ignored: `-t`, `-x`, `-y`, `-k`, `-N`. The flags end at the first argument that is not a flag (or at `--`), so the command keeps its own flags, and one token may carry several flags (`-BE`).
+- Consumed and ignored: `-t`, `-x`, `-y`, `-N`. The flags end at the first argument that is not a flag (or at `--`), so the command keeps its own flags, and one token may carry several flags (`-BE`).
 
 **confirm-before** (`confirm`)
 - Value: `-p` (prompt text)
@@ -6608,6 +6630,44 @@ set -g default-shell wsl
 Bare names like `bash`, `pwsh`, `cmd`, `nu`, `wsl` are resolved via PATH.
 Full paths with spaces must be wrapped in quotes. Both forward slashes and
 backslashes are supported.
+
+### Behaviour change: commands run through `default-shell`
+
+A command string given to `split-window`, `new-window`, `respawn-pane` or
+`respawn-window` now runs through `default-shell` when it is set, as in tmux
+(which runs it as `default-shell -c "<command>"`). Earlier versions ran it
+through the shell named by the `SHELL` environment variable, or PowerShell when
+`SHELL` was unset, whatever `default-shell` said.
+
+`display-popup` and floating panes follow it too: a popup command runs through
+`default-shell`, and a popup with no command opens `default-shell`.
+
+When `default-shell` is unset, the `SHELL` environment variable takes its place,
+as in tmux (where `default-shell` defaults to `$SHELL`). Pane commands already
+worked this way; popup commands now do as well. Starting psmux from a Git Bash
+tab sets `SHELL` to bash, so there a popup written for PowerShell needs to name
+it: `display-popup -E "pwsh -NoProfile -Command Get-Process"`.
+
+With neither `default-shell` nor `SHELL` set nothing changes: commands run
+exactly as before, and a popup command still runs in `pwsh -NoProfile`.
+
+If you set `default-shell` to bash or cmd, a binding written in PowerShell
+syntax now reaches that shell. Either keep `default-shell pwsh`, or start
+PowerShell explicitly in the binding:
+
+```tmux
+set -g default-shell "C:/Program Files/Git/bin/bash.exe"
+
+# Runs in bash now:
+bind g split-window "git log --oneline | head -20; read"
+
+# A PowerShell one liner names pwsh itself:
+bind p split-window "pwsh -NoProfile -Command Get-Process | Sort-Object CPU -Descending | Select-Object -First 15; Read-Host"
+```
+
+A command that is just a program and its arguments (`split-window "python"`,
+`split-window -- cmd /k`) starts that program directly, with no shell in
+between, as before.
 
 ## Changing the Shell at Runtime
 
@@ -8478,7 +8538,8 @@ set -g pane-border-format " #{pane_index}: #{pane_title} "
 ## Popups
 
 ```powershell
-# Open a popup running a command
+# Open a popup running a command; it stays open when the command ends,
+# Escape or C-c closes it
 psmux display-popup "Get-Process"
 
 # Set width and height (absolute or percentage)
@@ -8487,11 +8548,15 @@ psmux display-popup -w 80% -h 50% "htop"
 # Set the starting directory
 psmux display-popup -d "C:\Projects" -w 100 -h 30
 
-# Close popup on command exit (default behavior, -E inverts it)
+# Close the popup when the command exits
 psmux display-popup -E "git log --oneline -20"
 
-# Keep popup open after command finishes
-psmux display-popup -K "echo done"
+# Close it only when the command exits with 0; otherwise it stays open
+# with the command's output until Escape or C-c (-k: any key)
+psmux display-popup -EE "cargo build"
+
+# psmux: keep the popup open after the command finishes, even with -E
+psmux display-popup -K -E "echo done"
 
 # Title the frame, pick its lines and colours (tmux flags)
 psmux display-popup -T "Logs" -b rounded -S "fg=#3b434d" -s "bg=colour235" "Get-Content app.log -Wait"
@@ -8499,6 +8564,17 @@ psmux display-popup -T "Logs" -b rounded -S "fg=#3b434d" -s "bg=colour235" "Get-
 # No frame: the command draws its own and gets the whole 80x24 area
 psmux display-popup -B -E -w 80 -h 24 "lazygit"
 ```
+
+As in tmux, `display-popup` run from a shell or a script waits until the popup closes and exits with the exit code of the command in it, so a script can use a popup as a step:
+
+> **Behaviour change (#1111):** before this, a `display-popup` without `-E` closed as soon as its command ended, Escape was passed to the command, and a call from a script returned at once with exit code 0. psmux now follows tmux: without `-E` the popup stays open until a key closes it, Escape or C-c close it even while the command runs, and the call waits. Add `-E` to bindings and scripts that relied on the old default.
+
+```powershell
+psmux display-popup -E -w 90% -h 90% "vim notes.txt"
+if ($LASTEXITCODE -ne 0) { "vim exited with $LASTEXITCODE" }
+```
+
+Without `-E`, or with `-EE` and a command that fails, the popup stays open after its command ends, so the call returns when it is closed with Escape or C-c, still with the command's exit code. A popup closed before its command ends (by Escape or C-c without `-E`, by `display-popup -C`, or by opening another popup over it) gives 129, tmux's code for it. With no client attached to the session nobody could close the popup, so the call returns at once there with exit code 0. If the last client detaches while a call is waiting, the call returns then with the code tmux gives when a popup's client goes away: the command's exit code if it has ended, else 129. Unlike tmux, which destroys the popup with its client, psmux keeps the popup on the session, so it is still there when a client attaches again. A popup opened by a key binding or from the command prompt never holds anything up. To open a popup from a script without waiting, start the call in the background, for example with `Start-Process`.
 
 ## Menus
 
@@ -9613,8 +9689,17 @@ psmux new-session -s work -n "editor"
 ### new-pane (floating panes)
 
 `new-pane` (alias `newp`) creates a pane that floats **above** the tiled layout instead of taking
-space from it. It has its own border and title, and with `mouse` on it can be dragged to move and
-dragged by its edge to resize.
+space from it. It has its own border and title. With `mouse` on it takes the mouse as in tmux:
+
+| Where | Press | Drag |
+|-------|-------|------|
+| Inside | Makes it the active pane and brings it to the front; a program in it that asked for the mouse gets the click | Goes to that program |
+| Top border | Makes it the active pane and brings it to the front | Moves the pane |
+| Left, right or bottom border | The same | Resizes that side only |
+| A corner (a left one also from the top or bottom border cell next to it) | The same | Resizes both ways |
+
+A press where floating panes overlap goes to the front one. A pane with `-B none` has no border,
+so it cannot be moved or resized with the mouse.
 
 ```powershell
 # A 60x20 floating pane at column 10, row 5
@@ -9644,8 +9729,9 @@ psmux new-pane -E -x 40 -y 10
 | `-P` | Print the new pane id |
 | `-E` | Create the pane empty, with no shell |
 
-A floating pane is not part of the window's layout tree, so it does not appear in `list-panes`
-output and layout commands such as `select-layout` leave it alone.
+A floating pane is not part of the window's layout tree, so layout commands such as
+`select-layout` leave it alone. `list-panes` lists it after the tiled panes, with
+`#{pane_floating_flag}` set to 1, the front one last.
 
 ## Copy Mode Commands (`send-keys -X`)
 
@@ -11020,6 +11106,35 @@ whichever console host is under it.
 
 The keystroke win is real and large. Set this when you want it, knowing you are also taking on a
 console host that Windows Update does not patch for you.
+
+#### Colours and attributes on Windows 10
+
+The inbox `conhost.exe` of Windows 10 19045 keeps what a program writes in its own buffer and
+sends psmux a repaint of it in its own spelling, so some colours and attributes change or are gone
+before psmux reads the pane. psmux shows what reaches it. Measured on 19045.6466 (inbox conhost
+10.0.19041.320), a program writing each SGR and then text:
+
+```
+the program writes                     psmux reads
+37, 38;5;7, 40                         nothing (the host's default colours)
+1, 1;37, 1;31                          bold and the bright colour: 1;97, 1;97, 1;91
+38;5;0 to 15, 48;5;4                   the 16 colour codes: 38;5;9 as 91, 48;5;4 as 44
+38;5;16 to 255, 48;5;16 to 255         the RGB of the index: 38;5;240 as 38;2;88;88;88
+7 (reverse)                            the two colours swapped: 30;47 for the defaults
+4:0                                    24
+2, 4:1 to 4:5, 21, 53, 58, 38:2::r:g:b nothing
+3, 4, 5, 8, 9, 38;2, 48;2              unchanged
+```
+
+So a pane there has no faint text, no underline styles or underline colour and no overline, and
+a 256 colour index is drawn as its RGB. The same host also writes blank cells at the end of a line
+as `ESC[K` in the default colours when it repaints, which it does when the pane is resized, so a
+background colour on trailing blanks is lost then. The OpenConsole named by `PSMUX_CONPTY_DIR`
+(1.25.2609.30003) passes every one of these unchanged, as the inbox host of Windows 11 does.
+
+A psmux client attached in a console window on that build draws through the same host. Some
+updates of 19045 keep no overline in a console window either (19045.6466 drops it, 19045.7807
+keeps it), and there the status line shows none.
 
 #### Sixel images need this host
 
@@ -13808,6 +13923,8 @@ printf '\033]7501;state=clear\033\\'
 ```
 
 BEL is also accepted as a terminator. With `program-status` on, psmux replies to `OSC 7501 ; ? ST` through the pane input pipe before a following primary-device-attributes reply. Reports are consumed locally, not forwarded to the outer terminal.
+
+On Windows 10 (build 19045) the inbox console host holds a sequence that ends a program's write until the program writes something more, so a report printed on its own takes effect with the program's next output, not at once. A report followed by more output in the same write takes effect at once. Through OpenConsole (`PSMUX_CONPTY_DIR`), and on Windows 11, a report takes effect at once.
 
 The root record has no id. Children use slash-separated ids, replace their own record completely, and inherit app from their nearest ancestor with an explicit app. A hierarchical clear removes the addressed record and its descendants. Each pane holds at most 64 records, evicting the least recently updated record when full.
 
