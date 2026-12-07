@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-04 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-07 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -351,6 +351,12 @@ A: Because that program never asked for the mouse, and psmux follows tmux here. 
 
 **Q: The mouse works in some programs but not in Claude Code on Windows 10. Why?**
 A: On Windows builds below 22523 (Windows 10 19041 and 19045, Windows Server 2019 and Server 2022 build 20348) conhost's inbound VT parser does not pass an SGR mouse report to the pane's child. psmux writes that report into the pane, and on those builds it dies inside conhost, so a program that reads the mouse as VT bytes on stdin never sees it. That covers node based TUIs such as Claude Code and anything reading raw stdin. Programs that read the mouse as console INPUT_RECORDs do get it, because psmux also injects a Win32 `MOUSE_EVENT` record straight into the pane's console input buffer, which skips that parser entirely. That covers crossterm and ratatui apps, Bubble Tea and other Go TUIs, PSReadLine, and native Windows TUIs, and since psmux 3.3.9 it covers clicks, releases and drags on those builds and not only the wheel. The console host on those builds does not tell psmux that such a program asked for the mouse, so psmux reads it from the program's console input mode instead: mouse input on, line input and echo off. On 22523 and above both kinds of program work. This was measured on real 19045 hardware in [#597](https://github.com/psmux/psmux/issues/597): a crossterm app received every wheel notch while a node child reading stdin received zero bytes. There is no psmux level fix for the VT half, the data is lost inside conhost. Upgrading to a build of 22523 or later is the only way to get the mouse into a VT reading program.
+
+**Q: My Node TUI turns mouse reporting on, but a drag in its pane still selects text in psmux and the app never sees it. Why?**
+A: psmux never learned that the app wants the mouse, because the console host behind the pane kept the request to itself. psmux follows tmux here: a drag goes to the app only when the app has turned on a mouse mode (`#{mouse_any_flag}` is `1`); otherwise it is psmux's own selection. The inbox conhost of Windows 11 passes `?1000h`, `?1002h`, `?1003h` and `?1006h` on to psmux only when the program writing them already reads VT input (`ENABLE_VIRTUAL_TERMINAL_INPUT`, which Node turns on with `process.stdin.setRawMode(true)`). A program that writes the mouse modes first and calls `setRawMode(true)` afterwards loses them inside conhost, so `#{mouse_any_flag}` stays `0`, a drag selects text, and the app receives only the press. Measured in [#1150](https://github.com/psmux/psmux/issues/1150) with the same bytes both ways: mouse modes written before `setRawMode(true)` gave `mouse_any_flag 0` and only `\e[<0;11;6M`; written after it gave `mouse_any_flag 1` and every press, drag and release. neovim enables VT input before it asks for the mouse, which is why it works. The console mode does not help psmux guess either: a Node app in raw mode has the same input mode (`0x208`) whether it asked for the mouse or not. Any one of these fixes it:
+- In the app: call `process.stdin.setRawMode(true)` before writing the mouse mode sequences (or write them again after it). Then the inbox conhost passes them on too, on Windows 11 (build 22523 and newer; see the Windows 10 answer above).
+- Run the panes on OpenConsole, which passes the mouse modes through whatever the order: `set -s conpty-host auto` picks up the signed pair VS Code ships, or name a folder holding `conpty.dll` and `OpenConsole.exe` with `set -s conpty-host <dir>` (see [Configuration](configuration.md)).
+- Turn psmux's drag selection off: `set -g mouse-selection off` sends every drag to the pane as a mouse report. You lose psmux's own drag to copy; copy mode (`Prefix` then `[`) still works.
 
 **Q: What shells does psmux support?**
 A: PowerShell 7 (default), PowerShell 5, cmd.exe, Git Bash, WSL, nushell, and any Windows executable. Change with `set -g default-shell <shell>`. Panes get PowerShell 7 even when you started psmux from a Windows PowerShell 5.1 tab, so `$PROFILE` inside a pane is the `Documents\PowerShell\` one, not `Documents\WindowsPowerShell\`. If you want your 5.1 profile and bindings, set `set -g default-shell powershell`, or set the `SHELL` environment variable to `powershell.exe` (psmux seeds `default-shell` from `SHELL` like tmux does).
@@ -2439,6 +2445,7 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `set-titles-string` | Str | | Terminal title format |
 | `default-shell` | Str | `$SHELL` if usable, else `pwsh` | Shell to launch (then `powershell`, then `cmd`) |
 | `default-command` | Str | | Alias for default-shell |
+| `conpty-host` | Str | `inbox` | Server option, psmux extension. The console host behind every pane: `inbox` (the conhost in Windows, unchanged behaviour), `auto` (a Microsoft signed OpenConsole 1.22 or newer you already have, such as the one inside VS Code; pwsh echoes a keystroke in about 3 ms instead of 17 ms) or the absolute path of a folder holding `conpty.dll` and `OpenConsole.exe`. Read when the server starts; anything that fails the checks falls back to `inbox` and `#{conpty_host_reason}` says why. See [Choosing the console host](diagnostics.md#choosing-the-console-host-conpty-host) |
 | `word-separators` | Str | ASCII punctuation except `_` | Characters that split words in copy mode, besides whitespace. The default is every printable ASCII character that is neither a letter nor a digit, minus the underscore, as in tmux |
 | `activity-action` | Str | `other` | Action on window activity: `any`, `none`, `current`, `other` |
 | `silence-action` | Str | `other` | Action on window silence: `any`, `none`, `current`, `other` |
@@ -7519,7 +7526,7 @@ The cells are interleaved: repetition 0 of every host, then repetition 1 of ever
 
 The host rows and the psmux rows are taken at different probe points, and that is the entire explanation for "1 ms versus 18 ms". For Windows Terminal, WezTerm and Alacritty the console being watched is the pane conhost's screen buffer, which is upstream of the pseudoconsole pipe, and which also contains none of the terminal's own GPU paint, another 8 to 16 ms of frame time in each of them. For psmux the console being watched is the psmux client's own console, downstream of that pipe, so the psmux number carries the whole psmux pipeline and the pipe with it.
 
-The pipe is the expensive part and it is not psmux's. PSReadLine paints a keystroke in two console writes; conhost's pseudoconsole serializer emits the first as a 6 byte `ESC[?25l` chunk after about 0.6 ms and then withholds the chunk carrying the character for a further 14.7 ms. The character has been sitting in the pane conhost's screen buffer the whole time. `tests/conpty_echolat.cs` measures that floor at 15.7 to 16.2 ms with no psmux in the path at all, and every ConPTY consumer on Windows pays it, Windows Terminal included. At the same probe point as the host rows, psmux measures 0.55 ms against the 1.03 ms measured for Windows Terminal.
+The pipe is the expensive part and it is not psmux's. PSReadLine paints a keystroke in two console writes; conhost's pseudoconsole serializer emits the first as a 6 byte `ESC[?25l` chunk after about 0.6 ms and then withholds the chunk carrying the character for a further 14.7 ms. The character has been sitting in the pane conhost's screen buffer the whole time. `tests/conpty_echolat.cs` measures that floor at 15.7 to 16.2 ms with no psmux in the path at all, and every consumer of the inbox conhost pays it. Windows Terminal does not: it ships its own OpenConsole, which since 1.22 passes the two writes through (about 1 ms at the pipe). psmux can use an installed OpenConsole the same way with `set -s conpty-host auto`, which takes pwsh echo through psmux from about 17.7 ms to about 3.8 ms; see [Choosing the console host](diagnostics.md#choosing-the-console-host-conpty-host). At the same probe point as the host rows, psmux measures 0.55 ms against the 1.03 ms measured for Windows Terminal.
 
 So the psmux rows are judged against that floor rather than against the host rows: the suite runs `conpty_echolat` in the same run on the same machine, prints its median and p99 as the `conpty_floor` row, and asserts how far above it psmux sits. This build sits 0.74 ms above on the median and 1.57 ms above on the p99. A useful corollary for anyone thinking about backends: the data is available 25 times earlier through the console API than through the pseudoconsole pipe.
 
@@ -11036,6 +11043,7 @@ reproduce, then clear it.
 | Variable | What it does |
 |---|---|
 | `PSMUX_CONPTY_DIR=<dir>` | Loads `<dir>\conpty.dll` and uses the `OpenConsole.exe` next to it as every pane's console host |
+| `set -s conpty-host auto` or `<dir>` | The same from the config, with a Microsoft signature check; see [Choosing the console host](#choosing-the-console-host-conpty-host) |
 | unset (the default) | The system ConPTY in `kernel32.dll`, driving the inbox `conhost.exe` |
 
 Every psmux pane is a pseudoconsole, and the process that owns that pseudoconsole is a console
@@ -11045,7 +11053,7 @@ component out of band, as a `conpty.dll` plus an `OpenConsole.exe`, so an applic
 newer console host than the one in the box. That is how Windows Terminal and WezTerm work.
 
 psmux does not ship either file and never loads one on its own. Nothing but `kernel32.dll` is
-touched unless you name a directory yourself, which is the point of this variable: it is an
+touched unless you name a directory yourself (here, or with the `conpty-host` option below), which is the point of this variable: it is an
 escape hatch for a host whose inbox `conhost.exe` has a defect you are stuck with, not a
 supported configuration. The DLL is loaded by absolute path with
 `LOAD_WITH_ALTERED_SEARCH_PATH`, so the `OpenConsole.exe` that gets spawned is the one beside the
@@ -11099,6 +11107,70 @@ keystroke to screen, pwsh     16.74 ms median    2.19 to 2.47 ms median
 DA1 / DA2 / DSR / DECRQM      answered by host   answered by psmux
 XTVERSION                     answered by psmux  answered by psmux
 ```
+
+#### Choosing the console host (`conpty-host`)
+
+The `conpty-host` server option does the same job as `PSMUX_CONPTY_DIR` from the config file, and
+can find the files for you. psmux still ships no console host; the option only uses one that is
+already on the machine.
+
+```tmux
+set -s conpty-host auto            # use an installed OpenConsole if a good one is there
+set -s conpty-host inbox           # the default: the conhost in Windows, exactly as before
+set -s conpty-host "C:/tools/oc"   # a folder you filled yourself
+```
+
+Why you might want it: the inbox `conhost.exe` holds every PowerShell keystroke for one 16 ms
+render frame (PSReadLine hides the cursor, the host paints that at once and then sleeps a frame
+before it paints the character). OpenConsole 1.22 and newer passes the writes through. Measured
+in a Windows 11 VM, pwsh in a psmux pane echoes a keystroke in about 17.7 ms on the inbox host and
+about 3.8 ms under `auto`; cmd.exe, which does not hide the cursor, is fast on both.
+
+What `auto` looks for: the `conpty.dll` and `OpenConsole.exe` that VS Code, VS Code Insiders and
+Cursor carry in `resources\app\node_modules.asar.unpacked\node-pty\build\Release\conpty` (where
+VS Code keeps it: Electron packs `node_modules` into `node_modules.asar` and leaves the DLLs and
+EXEs beside it) or `resources\app\node_modules\node-pty\build\Release\conpty`, per user under
+`%LOCALAPPDATA%\Programs` and per machine under `Program Files`, including the versioned
+`<app>\<commit>\resources\...` layout newer VS Code builds use. When several pass, the newest
+wins. Windows Terminal is not a source: its package has an `OpenConsole.exe` but builds the
+ConPTY client into its own binaries, so there is no `conpty.dll` to load. WezTerm's bundled
+conpty is older than 1.22 and pays the same 16 ms frame.
+
+What a pair must pass, for `auto` and for a folder alike, before anything is loaded:
+
+* both files are there, in one folder, and the folder is an absolute path;
+* both carry a file version of 1.22 or newer;
+* both have a valid Authenticode signature whose signer is Microsoft Corporation and whose chain
+  ends in a Microsoft root (`WinVerifyTrust` plus the Microsoft root chain policy, checked
+  offline, no network);
+* the files are opened first and kept open with sharing for read only, the signature is checked
+  on that open handle, and `conpty.dll` is loaded from the handle's own final path. While psmux
+  holds them, nobody can change, delete or rename the two files or any folder above them, so the
+  file checked is the file loaded, and the `OpenConsole.exe` started for every new pane is the
+  one that was checked. One side effect: an updater cannot remove that folder while a psmux
+  server that uses it is running, which is already true of any program that has a DLL loaded;
+* `conpty.dll` is loaded with `LOAD_LIBRARY_SEARCH_SYSTEM32`, so anything it imports comes from
+  System32, never from its own folder, the working directory or `PATH`.
+
+Anything that fails falls back to the inbox host and the server keeps working. Ask it what it
+chose:
+
+```powershell
+psmux display -p '#{conpty_host} #{conpty_host_version} #{conpty_host_path}'
+psmux display -p '#{conpty_host_reason}'
+```
+
+`#{conpty_host}` is `inbox` or `openconsole`. `#{conpty_host_reason}` names the rule a refused
+pair broke, for example `auto refused ...\conpty (conpty.dll signature: hash mismatch (file was
+modified)); using inbox`.
+
+When it takes effect: the server reads the option once its config has run, before the first
+pane you see is kept, and a warm standby reads it again when a new session claims it, so a
+config edit reaches the next `new-session`. A `set -s conpty-host ...` typed into a running
+server is stored and shown by `show -s`, and applies to the next server; the panes already
+running keep their host. `PSMUX_CONPTY_DIR`, when set, wins over the option. With the option
+unset or `inbox`, nothing is probed or loaded and every pane starts exactly as it did before the
+option existed.
 
 #### Who answers the terminal's round trip questions
 
@@ -13499,7 +13571,8 @@ Gate: section 7 in full, twice (both modes), plus the shared mode only suites.
 * `move-window -s A:2 -t B:` moves the `Window` between two `AppState`s in one
   process. Ids are kept.
 * `join-pane`, `swap-pane`, `break-pane` between sessions of one shared server become
-  in process tree moves. The proxy remains only for moves between different servers
+  in process tree moves (done in round 23, section 11 step 3 item 5). (Their forms inside one session, and move-window and
+  swap-window inside one session, are served since round 22, see section 11.) The proxy remains only for moves between different servers
   (different namespaces, or a mixed namespace), and only after its stage 0 bug fixes.
 * Parity suites: tmux 3.4 transcripts of each command and its error strings.
 
@@ -13991,19 +14064,93 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
    hook, a sourced file); they are served now, and list-commands got its
    copied arm. Each answers as in the default mode and leaves the same state.
 
+   Moves inside one session (round 22, `src/server/shared/moves.rs`,
+   `tests/test_issue798_shared_inside_moves.ps1`). Measured on master first
+   (shared mode, `-L` namespace): break-pane, join-pane, move-pane,
+   swap-window and move-window answered `unknown command: NAME` from the CLI
+   and as a line on a session's listener, and a binding or the prompt put `not
+   supported in shared server mode yet: NAME` on the status line;
+   `rename-session` from the CLI exited 0 and renamed nothing (its line was
+   refused, and the CLI does not read the reply), and from a hook it renamed
+   the session in memory only, so `ls`, `has-session` and `attach` kept the
+   old name. Now:
+   * break-pane, join-pane, move-pane, swap-window and move-window run with
+     the default mode's arms (copied into `dispatch.rs`) and every flag the
+     default mode reads (`-a -b -d -P -F -n -s -t`, `-h -v -l`, `-k -r`), with
+     the same replies, errors and hooks (after-break-pane, after-join-pane,
+     after-swap-window), from the CLI, a line on a listener, a hook, a key
+     binding, the prompt (prefix ! too) and a `-CC` client. A grouped
+     session's move shows in every member.
+   * One whose `-s` or `-t` names ANOTHER session of the server (an explicit
+     session part: `B:1`, `=B:`, `$2:0`) is stage 2 and keeps the error it had:
+     `unknown command: NAME` on a line (`moves::cross_session_in_line`,
+     checked where the router checks a line, aliases applied), the status line
+     message for an attached client (`moves::cross_session_name`), and the
+     CLI's own `cross-session join-pane failed` for join-pane.
+   * rename-session is the registry rename of the default mode (copied arm):
+     the `.port`, `.key`, `.sid`, `.pid` and `.act` files move, a duplicate is
+     `duplicate session: NAME` and renames nothing, after-rename-session fires
+     and a `-CC` client of the session gets `%session-renamed`. What the loop
+     keeps per session follows it (`server::follow_rename`): the single name
+     guard (so the old name can be made again at once) and the session's peer
+     entry (name, base, and the job identity its connections hand their jobs).
+     `rename-session -t B NAME` sent to A's listener renames B, as in tmux
+     (`route.rs` reads its `-t` as a session). A grouped session keeps its
+     group's name, as in tmux: after `rename-session -t A A5` the group is
+     still `A`, `#{session_group_list}` shows `A5`, and `new-session -t A`
+     joins the group by its name. The hook route in `commands.rs` (the one
+     hunk outside `src/server/shared`, inside its `in_shared_server_process()`
+     branch) sends the rename to the listener instead of renaming in memory.
+   Seen on the way, the same in the default mode, so left alone: a `-CC`
+   client's `move-window` is `unknown command` (the control handler has no
+   move-window arm in either mode).
+
+   Round 22 (`tests/test_issue798_shared_menus_shell.ps1`). Measured on master
+   first (shared mode): run-shell, if-shell, wait-for, pipe-pane, display-menu,
+   display-popup, choose-buffer and customize-mode as a line on a session's
+   listener all answered `unknown command: <name>`, and so did the CLI's
+   pipe-pane and display-popup. They are served now, as the default mode
+   serves them (copied arms, and the popup close and pipe-pane pumps of
+   run_server's loop in `upkeep`), plus what many sessions need:
+   * run-shell's job runs as the session it was sent to: `#{session_name}`,
+     its environment, and a `psmux` it runs reaches that session (the job
+     identity `serve_session_connection` already set). From a line, a
+     binding, the prompt, a hook and a `-CC` client.
+   * if-shell on a listener: the router reads its branches (flags, `-t`,
+     `{ }` blocks, aliases, a branch's own if-shell) and refuses the line
+     when either branch names a command the shared server does not run, so
+     the branch the protocol handler runs in place cannot skip the check.
+   * wait-for: one channel table for the server (`shared::wait_for`), as tmux
+     keeps one per server, never shared with another namespace's server.
+     Not the same as tmux yet, in both modes: `wait-for ch` does not block
+     (run_server registers no waiter, and the CLI reads the reply with a 3 s
+     bound), so there is nothing for `-S` to wake. Making it block needs the
+     CLI and the protocol handler, outside `src/server/shared`, and the same
+     change in the default mode: an owner decision.
+   * a menu item naming a command the shared server does not run puts the
+     refusal on the status line instead of running it in place; a menu
+     item's server wide writes (`set -g`, `bind`) reach every session.
+   * a customize-mode edit or reset is a global write: every other session
+     gets it, and sessions made later (`set -g`, `set -s` for a server option).
+   * choose-buffer lists the server's one set of buffers.
+   Seen on the way, the same in the default mode, so left alone: pipe-pane is
+   not a control mode (`-CC`) command, and `#{pane_pipe}` is always 0.
+   Open, measured on master too: a server wide write that the protocol
+   handler runs in place for an attached client (`set -g` from a key binding
+   or the prompt) reaches only that client's session; a line, the CLI, a
+   sourced file and now a menu item reach every session. An if-shell line on
+   a listener whose chosen branch is such a write is in the same class (its
+   branch is not known before the condition runs). One fix for the class
+   (the shared dispatch spreading a global SetOption, SetHook, BindKey and
+   SetEnvironment request it serves) is the next step.
+
    Still refused. A one shot command gets `unknown command`; an attached client's
    binding, prompt or menu puts `not supported in shared server mode yet: <name>`
    on that session's status line instead of doing nothing (`refused.rs`):
-   break-pane, join-pane, move-pane, new-pane (floats),
-   pipe-pane, move-window, swap-window, link-window, unlink-window,
-   rename-session (the registry rename),
-   choose-buffer, display-menu, display-popup, customize-mode,
+   new-pane (floats), link-window, unlink-window,
    detach-client (`-a`, `-s`, another client), lock-client, suspend-client,
-   `refresh-client -f` from an attached client, if-shell as a line on a
-   listener (the CLI runs its condition itself and sends the branch; served
-   on the listener its branch would skip the router's check), the prompt
-   history commands, run-shell and wait-for (its channels would be per
-   session, tmux keeps them per server). The
+   `refresh-client -f` from an attached client, the prompt
+   history commands. The
    `router.rs` file also stops the internal request `__config-warnings`. An
    attached client sees the name `show-messages` in the status line message for
    this request. The requests the server sends itself (finished config jobs, cross session
@@ -14012,8 +14159,125 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
    what the router refuses.
 4. Spare panes inside the shared process, so a new session's first pane is not a
    cold spawn.
-5. Then stage 2 of the plan: cross session move-window/join-pane/swap-pane as in
-   process moves.
+5. Stage 2 of the plan (round 23, `src/server/shared/across.rs`): move-window,
+   swap-window, join-pane, move-pane, swap-pane and break-pane between two
+   sessions of one shared server are in process moves. The loop takes the
+   source window out of the source session, lends it to the destination
+   session at a free index past its windows, and runs the request there
+   through the destination's own copied arm with the source rewritten to the
+   lent window's `@id` or the pane's `%id`, so flags, errors, hooks, `-P`
+   formats and selection are those of the command inside one session. Then it
+   settles: a move-window that succeeded leaves the window in the
+   destination; a swap-window that succeeded sends the swapped window to the
+   source's index; anything else sends the lent window back where it was,
+   unless its last pane was taken. Window and pane ids and the pane processes
+   do not change. A session whose last window goes ends (tmux
+   server_destroy_session_group); `window-linked` fires in the destination,
+   `window-unlinked` in the source; control clients of both get
+   `%window-add` / `%window-close` from the window list diff (a lend is not
+   announced). Between two members of one group a pane command runs inside
+   the group; move-window and swap-window are tmux's "sessions are grouped"
+   refusals. A hook's, binding's, menu's or the prompt's move whose `-t`
+   names another session runs from its own session with its source spelled
+   out (tmux reads a missing `-s` as the current window or pane of the
+   session the command runs from). join-pane, move-pane and break-pane lines
+   are routed to the session their `-t` names; the CLI's join-pane sends the
+   line to the server instead of building a proxy pane when one live shared
+   server holds both sessions (`shared::cli_join_in_process`, the only hunk
+   outside `src/server/shared`, inert without a shared marker). The members
+   of a group now also share one set of window numbers (`run_in` copies the
+   numbers of the member that ran a request to the others); master gave K
+   `0 1 2` and K2 `0 5 8` after a new-window and a move-window in K2.
+   Tests: `tests-rs/test_issue798_shared_cross_moves.rs`,
+   `tests/test_issue798_cross_session_moves.ps1`.
+
+   Still not done: link-window and unlink-window (one window shown by two
+   sessions that are not grouped) need the window in two `AppState`s at once,
+   which is stage 3's window slab; a session of another namespace is another
+   server and stays unreachable, as in tmux.
+6. Round 24, what a moved pane carries (`across.rs`, `server.rs`, `mod.rs`):
+   * A psmux command typed in a pane that moved to another session, with no
+     `-t`, goes to the session that holds the pane now. The CLI took the
+     session from `$TMUX` (the port of the session the pane started in);
+     tmux takes the current pane from `TMUX_PANE` (cmd-find.c). In a pane of
+     a namespace's live shared server (the `$TMUX` pid is the marker's) the
+     CLI asks the server's control listener `pane-session N` and goes to the
+     session that answers (`shared::cli_pane_session`, called from main.rs;
+     it returns the CLI's own answer unchanged without a live shared marker,
+     so a per session server's panes route as before). When the pane's
+     first session has ended it no longer falls to the newest session.
+     The window and pane a command with no `-t` acts on are still the
+     session's current ones, in both modes (tmux would take the pane named
+     by TMUX_PANE; the default mode differs from tmux the same way).
+   * `pipe-pane` and a parked clock mode are kept per session
+     (`pipe_panes`, `clock_panes`); they now go with the pane
+     (`carry_pane_state`), so `pipe-pane -t %N` from the new session closes
+     the pipe and a pipe outlives the session the pane left. A focused pane's
+     copy or clock mode is parked on the pane before its window is taken
+     (`park_if_current`) and settled after, so it goes with the pane and does
+     not stay behind on the next pane of the source session.
+   * `-CC` clients hear `%unlinked-window-add`, `%unlinked-window-close` and
+     `%unlinked-window-renamed` for windows of the other sessions of the
+     server (control-notify.c), from a diff of the server's windows after
+     each loop pass; nothing is walked while no session has a control
+     client. A window that moves between two other sessions is still not
+     one of theirs and is not announced. `%window-renamed` for a session's
+     own window is now sent in shared mode too (copied from run_server).
+     The three new `ControlNotification` variants are built only here.
+   Tests: `tests-rs/test_issue798_moved_pane_state.rs`,
+   `tests/test_issue798_moved_pane_state.ps1`.
+7. Not done, design only: link-window and unlink-window between two
+   sessions (stage 3). See "link-window, the plan" below.
+
+### link-window, the plan (round 24, not implemented)
+
+What it needs. One `Window` (its pane tree, ConPTYs, layout, options, name)
+shown by two or more sessions that are not grouped, each with its own index,
+current and last window, and `window_linked_sessions` counting them. Today a
+`Window` value lives in exactly one `AppState.windows`; 653 sites index that
+Vec, and the per session state that refers to a window (active_idx,
+last_window_idx, window_indices, pane MRU, zoom, marked pane, control
+snapshots) assumes it owns it.
+
+Why not copy or lend. A copy forks the panes (two parsers for one ConPTY).
+The lend used for moves holds a window in one session at a time; a linked
+window must be drawable and addressable from both at once (both clients
+attached), so a lend would flip every frame.
+
+Risk. High: this is the only stage that changes how a window is stored.
+A mistake shows up as a pane drawn in the wrong session, a window killed in
+both when unlinked from one, or a dangling id after kill-session. All of it
+must stay behind the switch: the per session server keeps its own
+`AppState.windows` Vec untouched.
+
+How it stays behind the switch. Only the shared server uses the new storage.
+The shared module already copies the arms it runs (dispatch.rs), so the slab
+lives in `src/server/shared/` and the copied arms read windows through it;
+`run_server` and every default path keep the Vec. The router refuses
+link-window until the last step lands, as now.
+
+Proposed small steps, each its own PR with FAIL on master, PASS on the
+branch and the mode switch signature equal to master's:
+1. A server window table in the shared loop (`BTreeMap<window id, Window>`)
+   with the sessions still holding their windows; it only mirrors names and
+   ids (read only), checked against the sessions after every pass in debug
+   builds. No behaviour change.
+2. Winlinks: a session of the shared server keeps `(index, window id)` and
+   `run_in` builds the session's `app.windows` from the table before a
+   request and gives them back after, the way a group lend does now. Moves
+   (round 23) become relinks in the table. Behaviour unchanged; the existing
+   shared suites are the gate.
+3. link-window inside one shared server: a second winlink to the same id;
+   `window_linked`, `window_linked_sessions` and `#{window_linked_sessions_list}`
+   real; `%window-add` / `%unlinked-window-add` from the diff already in place.
+   Frames: a client of either session draws the same window.
+4. unlink-window (`-k` kills when it was the last link, tmux's
+   "window only linked to one session" refusal otherwise), kill-window of a
+   linked window (closes it everywhere), kill-session (drops its links only).
+5. Hooks and notifications: window-linked / window-unlinked with tmux's
+   order, `%window-close` per session, size: the smallest of the clients
+   showing it (tmux `window-size`).
+Each step leaves the default build byte for byte as it was.
 
 The original stage 0a text, for the record:
 

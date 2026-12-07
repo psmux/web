@@ -1,5 +1,5 @@
 {
-  "stars": 3934,
+  "stars": 3953,
   "forks": 278,
   "contributors": 56,
   "topContributors": [
@@ -7,13 +7,13 @@
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2287
+      "contributions": 2347
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 240
+      "contributions": 245
     },
     {
       "login": "computersrmyfriends",
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 35,
-  "companiesRepresented": 648,
+  "issues": 34,
+  "companiesRepresented": 651,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -256,7 +256,8 @@
     },
     {
       "name": "GraeInc",
-      "count": 1
+      "count": 1,
+      "logoUrl": "https://www.google.com/s2/favicons?domain=graeinc.com&sz=128"
     },
     {
       "name": "NVMD",
@@ -914,22 +915,22 @@
     },
     {
       "month": "2026-10",
-      "total": 3767
+      "total": 3766
     },
     {
       "month": "2026-11",
-      "total": 3917
+      "total": 3916
     },
     {
       "month": "2026-12",
-      "total": 3934
+      "total": 3953
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9901,
+      "followers": 9905,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -937,15 +938,15 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6072,
-      "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Alpine.js | Tailwind CSS",
+      "followers": 6135,
+      "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
     },
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4835,
+      "followers": 4841,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -953,7 +954,7 @@
     {
       "login": "pcaversaccio",
       "name": "sudo rm -rf --no-preserve-root /",
-      "followers": 2197,
+      "followers": 2199,
       "title": "𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝐰𝐡𝐚𝐭'𝐬 𝐧𝐞𝐱𝐭.",
       "company": "",
       "highlight": false
@@ -961,7 +962,7 @@
     {
       "login": "dsherret",
       "name": "David Sherret",
-      "followers": 2136,
+      "followers": 2132,
       "title": "Prev @denoland",
       "company": "",
       "highlight": false
@@ -969,7 +970,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1917,
+      "followers": 1916,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -985,7 +986,7 @@
     {
       "login": "tarikguney",
       "name": "Tarik Guney",
-      "followers": 1429,
+      "followers": 1427,
       "title": "Principal Engineering Manager at @microsoft",
       "company": "microsoft",
       "highlight": false
@@ -1001,7 +1002,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 1011,
+      "followers": 1009,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1009,7 +1010,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 896,
+      "followers": 899,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1017,7 +1018,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 894,
+      "followers": 891,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1025,7 +1026,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 831,
+      "followers": 834,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1033,7 +1034,7 @@
     {
       "login": "dualface",
       "name": "dualface",
-      "followers": 757,
+      "followers": 758,
       "title": "20+ yrs in open source. Now building apps & games with an army of AI agents · Quick apps, kander & more OSS @ github.com",
       "company": "",
       "highlight": false
@@ -1057,7 +1058,7 @@
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 750,
+      "followers": 749,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1065,18 +1066,18 @@
     {
       "login": "prabirshrestha",
       "name": "Prabir Shrestha",
-      "followers": 736,
+      "followers": 735,
       "title": "GitHub Developer",
       "company": "Microsoft",
       "highlight": false
     }
   ],
-  "ecosystemRepos": 43,
+  "ecosystemRepos": 45,
   "ecosystemProjects": [
     {
       "name": "termote",
       "author": "lamngockhuong",
-      "stars": 76,
+      "stars": 79,
       "description": "Self-hosted PWA to control Claude Code, Codex, GitHub Copilot or any terminal from your phone or desktop. Single Go binary streaming tmux/psmux/Herdr sessions to xterm.js, native or in a container.",
       "category": "claude-code"
     },
@@ -1151,6 +1152,13 @@
       "category": "claude-code"
     },
     {
+      "name": "cuwo",
+      "author": "sanshi-07",
+      "stars": 1,
+      "description": "用 **psmux**（Windows 原生 tmux）托管多个 TUI Agent，提供一个很薄的 Web 汇总/接管层。",
+      "category": "claude-code"
+    },
+    {
       "name": "opencode-psmux-rename",
       "author": "sterraMind",
       "stars": 1,
@@ -1214,6 +1222,13 @@
       "category": "claude-code"
     },
     {
+      "name": "muxpm",
+      "author": "Athesto",
+      "stars": 0,
+      "description": "Simple, zero-dependency plugin and theme manager for tmux and psmux",
+      "category": "tool"
+    },
+    {
       "name": "mw_terminal_worknav",
       "author": "blueclover22",
       "stars": 0,
@@ -1268,20 +1283,6 @@
       "stars": 0,
       "description": "Crash-safe psmux workspaces for Codex, Cursor Agent CLI, and Claude Code",
       "category": "claude-code"
-    },
-    {
-      "name": "psmux-claude-session-manager",
-      "author": "thecats1105",
-      "stars": 0,
-      "description": "Run many Claude Code sessions across your projects, each in its own psmux session — then list them, see which are done vs. still working, and jump to one from a single popup.",
-      "category": "claude-code"
-    },
-    {
-      "name": "psmux-dashboard",
-      "author": "bjtj",
-      "stars": 0,
-      "description": "psmux-related project",
-      "category": "tool"
     }
   ],
   "crossRepoMentions": [
@@ -1297,8 +1298,8 @@
         "#10945",
         "#11559",
         "#10946",
-        "#10627",
         "#2619",
+        "#10627",
         "#10879",
         "#13062",
         "#10841",
@@ -1327,8 +1328,8 @@
         "#1538",
         "#519",
         "#937",
-        "#730",
         "#647",
+        "#730",
         "#628",
         "#467",
         "#1073"
@@ -1338,6 +1339,7 @@
     {
       "repo": "vybestack/llxprt-jefe",
       "issues": [
+        "#792",
         "#791",
         "#253",
         "#638",
@@ -1351,20 +1353,7 @@
         "#697",
         "#670"
       ],
-      "context": "Support native Windows with psmux and feature parity"
-    },
-    {
-      "repo": "anthropics/claude-code",
-      "issues": [
-        "#104688",
-        "#110939",
-        "#110673",
-        "#102905",
-        "#24384",
-        "#102928",
-        "#88127"
-      ],
-      "context": "[BUG] Windows: `claude attach` in a psmux pane with no client attached takes no keystrokes from `tmux send-keys`, though other raw-mode programs there do"
+      "context": "Windows psmux_smoke official_llxprt launch intermittently times out in new-session -d"
     },
     {
       "repo": "the9ball/.dotfiles",
@@ -1391,11 +1380,22 @@
       "context": "Add psmux to CI"
     },
     {
+      "repo": "anthropics/claude-code",
+      "issues": [
+        "#104688",
+        "#110939",
+        "#110673",
+        "#24384",
+        "#88127"
+      ],
+      "context": "[BUG] Windows: `claude attach` in a psmux pane with no client attached takes no keystrokes from `tmux send-keys`, though other raw-mode programs there do"
+    },
+    {
       "repo": "wainmann/agent-manager",
       "issues": [
         "#1148",
-        "#828",
         "#805",
+        "#828",
         "#802"
       ],
       "context": "Native Windows and WSL2"
@@ -1405,8 +1405,8 @@
       "issues": [
         "#22",
         "#14",
-        "#13",
-        "#15"
+        "#15",
+        "#13"
       ],
       "context": "Move orchestration and review outside psmux; require native Playwright design verification"
     },
@@ -1420,15 +1420,6 @@
       "context": "retire _transportable's refusal of -X=value, -t... and -- once a psmux release carries the psmux/psmux#795 fix"
     },
     {
-      "repo": "CochranResearchGroup/codex-wake",
-      "issues": [
-        "#568",
-        "#775",
-        "#766"
-      ],
-      "context": "Qualify current tab and session management on native Windows psmux"
-    },
-    {
       "repo": "lamngockhuong/termote",
       "issues": [
         "#771",
@@ -1438,16 +1429,29 @@
       "context": "Zellij backend natively on Windows"
     },
     {
-      "repo": "JonathanRosado/duet-agents",
+      "repo": "savoy9/tackle",
+      "issues": [
+        "#88",
+        "#12",
+        "#62"
+      ],
+      "context": "opening an old agent session doesn't work."
+    },
+    {
+      "repo": "ARCJ137442/anymate-cc",
       "issues": [
         "#13",
-        "#16",
-        "#21"
+        "#23",
+        "#19"
       ],
-      "context": "Windows: port native session pairing and rejoin to PowerShell/psmux"
+      "context": "feat: cross-platform split-window support beyond tmux"
     }
   ],
   "dotfilesRepos": [
+    {
+      "repo": "agkozak/dotfiles",
+      "detail": ".psmux.conf"
+    },
     {
       "repo": "nathanielvarona/dotfiles",
       "detail": ".psmux.ps1"
@@ -1529,19 +1533,15 @@
       "detail": "psmux.conf"
     },
     {
-      "repo": "dduyanhhoang/dotfiles",
-      "detail": ".psmux.conf"
-    },
-    {
-      "repo": "jamierpond/.config",
+      "repo": "aam-at/windots",
       "detail": "psmux.conf"
     },
     {
-      "repo": "mikecubed/dotfiles",
+      "repo": "rocast560/configs",
       "detail": "psmux.conf"
     },
     {
-      "repo": "1ocate/dotfiles",
+      "repo": "DS-argus/window-dotfiles",
       "detail": "psmux.conf"
     }
   ],
@@ -1570,7 +1570,7 @@
       "lat": 35.7,
       "lng": 139.7,
       "label": "Tokyo",
-      "detail": "71 developers · backspacetokyo, Peking University, Sakane Dev Studio",
+      "detail": "73 developers · backspacetokyo, Peking University, Sakane Dev Studio",
       "size": "lg",
       "country": "Japan",
       "continent": "Asia",
@@ -1623,6 +1623,15 @@
       "continent": "North America"
     },
     {
+      "lat": -14.2,
+      "lng": -51.9,
+      "label": "Brazil",
+      "detail": "31 developers · Software Engineer, Personal, Grupo Planning",
+      "size": "lg",
+      "country": "Brazil",
+      "continent": "South America"
+    },
+    {
       "lat": 22.5,
       "lng": 114.1,
       "label": "Shenzhen",
@@ -1630,15 +1639,6 @@
       "size": "lg",
       "country": "China",
       "continent": "Asia"
-    },
-    {
-      "lat": -14.2,
-      "lng": -51.9,
-      "label": "Brazil",
-      "detail": "30 developers · Software Engineer, Personal, Grupo Planning",
-      "size": "lg",
-      "country": "Brazil",
-      "continent": "South America"
     },
     {
       "lat": 39.9,
@@ -1710,11 +1710,29 @@
       "lat": 40.7,
       "lng": -74.0,
       "label": "New York",
-      "detail": "17 developers · Gentrace, NomosArtificial, Microsoft",
+      "detail": "18 developers · Gentrace, NomosArtificial, Microsoft",
       "size": "lg",
       "country": "United States",
       "continent": "North America",
       "color": "#60a5fa"
+    },
+    {
+      "lat": 51.5,
+      "lng": -0.1,
+      "label": "London",
+      "detail": "17 developers · doublewordai, ENDGAME, Tech Proxy",
+      "size": "lg",
+      "country": "United Kingdom",
+      "continent": "Europe"
+    },
+    {
+      "lat": 37.4,
+      "lng": -122.1,
+      "label": "San Francisco Bay Area",
+      "detail": "16 developers · XeroSecInc, Forbes Asset Management Inc., Code Crafters",
+      "size": "lg",
+      "country": "United States",
+      "continent": "North America"
     },
     {
       "lat": 41.9,
@@ -1726,15 +1744,6 @@
       "continent": "Europe"
     },
     {
-      "lat": 51.5,
-      "lng": -0.1,
-      "label": "London",
-      "detail": "16 developers · doublewordai, ENDGAME, Tech Proxy",
-      "size": "lg",
-      "country": "United Kingdom",
-      "continent": "Europe"
-    },
-    {
       "lat": 30.3,
       "lng": 120.2,
       "label": "Hangzhou",
@@ -1743,15 +1752,6 @@
       "country": "China",
       "continent": "Asia",
       "color": "#60a5fa"
-    },
-    {
-      "lat": 37.4,
-      "lng": -122.1,
-      "label": "San Francisco Bay Area",
-      "detail": "15 developers · XeroSecInc, Forbes Asset Management Inc., Code Crafters",
-      "size": "lg",
-      "country": "United States",
-      "continent": "North America"
     },
     {
       "lat": 30.6,
@@ -1818,6 +1818,15 @@
       "continent": "North America"
     },
     {
+      "lat": 47.1,
+      "lng": 15.4,
+      "label": "Austria",
+      "detail": "13 developers · ACME, TU Graz, Tieto",
+      "size": "lg",
+      "country": "Austria",
+      "continent": "Europe"
+    },
+    {
       "lat": 43.7,
       "lng": -79.4,
       "label": "Toronto",
@@ -1843,15 +1852,6 @@
       "detail": "13 developers · NorskRegnesentral, Jonsson Folkestad Software AS, SmartDok",
       "size": "lg",
       "country": "Norway",
-      "continent": "Europe"
-    },
-    {
-      "lat": 47.1,
-      "lng": 15.4,
-      "label": "Austria",
-      "detail": "12 developers · ACME, TU Graz, Tieto",
-      "size": "lg",
-      "country": "Austria",
       "continent": "Europe"
     },
     {
@@ -2000,5 +2000,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-04T06:41:20Z"
+  "lastUpdated": "2026-12-07T18:46:04Z"
 }
