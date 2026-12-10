@@ -1,19 +1,19 @@
 {
-  "stars": 3953,
-  "forks": 278,
+  "stars": 3969,
+  "forks": 279,
   "contributors": 56,
   "topContributors": [
     {
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2347
+      "contributions": 2369
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 245
+      "contributions": 249
     },
     {
       "login": "computersrmyfriends",
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 34,
-  "companiesRepresented": 651,
+  "issues": 32,
+  "companiesRepresented": 653,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -883,54 +883,54 @@
     },
     {
       "month": "2026-02",
-      "total": 242
+      "total": 243
     },
     {
       "month": "2026-03",
-      "total": 826
+      "total": 827
     },
     {
       "month": "2026-04",
-      "total": 1575
+      "total": 1576
     },
     {
       "month": "2026-05",
-      "total": 2263
+      "total": 2264
     },
     {
       "month": "2026-06",
-      "total": 2702
+      "total": 2703
     },
     {
       "month": "2026-07",
-      "total": 3079
+      "total": 3080
     },
     {
       "month": "2026-08",
-      "total": 3360
+      "total": 3361
     },
     {
       "month": "2026-09",
-      "total": 3555
+      "total": 3556
     },
     {
       "month": "2026-10",
-      "total": 3766
+      "total": 3767
     },
     {
       "month": "2026-11",
-      "total": 3916
+      "total": 3917
     },
     {
       "month": "2026-12",
-      "total": 3953
+      "total": 3969
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9905,
+      "followers": 9911,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -938,7 +938,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6135,
+      "followers": 6212,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -946,7 +946,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4841,
+      "followers": 4845,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -962,7 +962,7 @@
     {
       "login": "dsherret",
       "name": "David Sherret",
-      "followers": 2132,
+      "followers": 2137,
       "title": "Prev @denoland",
       "company": "",
       "highlight": false
@@ -970,7 +970,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1916,
+      "followers": 1915,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -978,7 +978,7 @@
     {
       "login": "mehdihadeli",
       "name": "Mehdi Hadeli",
-      "followers": 1589,
+      "followers": 1588,
       "title": "Software Architect | OSS Contributor | AI Engineer | Microsoft MVP 💙",
       "company": "",
       "highlight": false
@@ -994,7 +994,7 @@
     {
       "login": "tangxiaofeng7",
       "name": "唐小风",
-      "followers": 1312,
+      "followers": 1311,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1002,7 +1002,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 1009,
+      "followers": 1011,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1010,7 +1010,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 899,
+      "followers": 897,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1018,7 +1018,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 891,
+      "followers": 892,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1026,7 +1026,15 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 834,
+      "followers": 831,
+      "title": "GitHub Developer",
+      "company": "",
+      "highlight": false
+    },
+    {
+      "login": "lovejiuwu",
+      "name": "久雾",
+      "followers": 759,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1036,14 +1044,6 @@
       "name": "dualface",
       "followers": 758,
       "title": "20+ yrs in open source. Now building apps & games with an army of AI agents · Quick apps, kander & more OSS @ github.com",
-      "company": "",
-      "highlight": false
-    },
-    {
-      "login": "lovejiuwu",
-      "name": "久雾",
-      "followers": 757,
-      "title": "GitHub Developer",
       "company": "",
       "highlight": false
     },
@@ -1058,7 +1058,7 @@
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 749,
+      "followers": 750,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1077,7 +1077,7 @@
     {
       "name": "termote",
       "author": "lamngockhuong",
-      "stars": 79,
+      "stars": 80,
       "description": "Self-hosted PWA to control Claude Code, Codex, GitHub Copilot or any terminal from your phone or desktop. Single Go binary streaming tmux/psmux/Herdr sessions to xterm.js, native or in a container.",
       "category": "claude-code"
     },
@@ -1307,8 +1307,8 @@
         "#10833",
         "#6266",
         "#5898",
-        "#14325",
         "#8490",
+        "#14325",
         "#4417"
       ],
       "context": "agent-worktrees: scope tmux/psmux configuration to worktree sessions; do not modify global config"
@@ -1331,8 +1331,7 @@
         "#647",
         "#730",
         "#628",
-        "#467",
-        "#1073"
+        "#467"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
     },
@@ -1369,6 +1368,18 @@
       "context": "psmuxの貼り付け検出・Escape待ち時間設定をchezmoiで管理する"
     },
     {
+      "repo": "anthropics/claude-code",
+      "issues": [
+        "#104688",
+        "#110939",
+        "#110673",
+        "#24384",
+        "#80569",
+        "#88127"
+      ],
+      "context": "[BUG] Windows: `claude attach` in a psmux pane with no client attached takes no keystrokes from `tmux send-keys`, though other raw-mode programs there do"
+    },
+    {
       "repo": "libtmux/libtmux-cxx",
       "issues": [
         "#216",
@@ -1380,17 +1391,6 @@
       "context": "Add psmux to CI"
     },
     {
-      "repo": "anthropics/claude-code",
-      "issues": [
-        "#104688",
-        "#110939",
-        "#110673",
-        "#24384",
-        "#88127"
-      ],
-      "context": "[BUG] Windows: `claude attach` in a psmux pane with no client attached takes no keystrokes from `tmux send-keys`, though other raw-mode programs there do"
-    },
-    {
       "repo": "wainmann/agent-manager",
       "issues": [
         "#1148",
@@ -1399,16 +1399,6 @@
         "#802"
       ],
       "context": "Native Windows and WSL2"
-    },
-    {
-      "repo": "vanman2024/claude-crew",
-      "issues": [
-        "#22",
-        "#14",
-        "#15",
-        "#13"
-      ],
-      "context": "Move orchestration and review outside psmux; require native Playwright design verification"
     },
     {
       "repo": "bmad-code-org/bmad-loop",
@@ -1445,6 +1435,14 @@
         "#19"
       ],
       "context": "feat: cross-platform split-window support beyond tmux"
+    },
+    {
+      "repo": "CochranResearchGroup/codex-wake",
+      "issues": [
+        "#568",
+        "#775"
+      ],
+      "context": "Qualify current tab and session management on native Windows psmux"
     }
   ],
   "dotfilesRepos": [
@@ -1561,7 +1559,7 @@
       "lat": 35.9,
       "lng": 104.2,
       "label": "China",
-      "detail": "83 developers · Ke, erasin.wang, Home",
+      "detail": "84 developers · Ke, erasin.wang, Home",
       "size": "lg",
       "country": "China",
       "continent": "Asia"
@@ -1570,7 +1568,7 @@
       "lat": 35.7,
       "lng": 139.7,
       "label": "Tokyo",
-      "detail": "73 developers · backspacetokyo, Peking University, Sakane Dev Studio",
+      "detail": "72 developers · backspacetokyo, Peking University, Sakane Dev Studio",
       "size": "lg",
       "country": "Japan",
       "continent": "Asia",
@@ -1626,10 +1624,19 @@
       "lat": -14.2,
       "lng": -51.9,
       "label": "Brazil",
-      "detail": "31 developers · Software Engineer, Personal, Grupo Planning",
+      "detail": "32 developers · Software Engineer, Personal, Grupo Planning",
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
+    },
+    {
+      "lat": 25.0,
+      "lng": 121.6,
+      "label": "Taipei",
+      "detail": "31 developers · https://www.cycraft.com/, Taiwan Semiconductor Manufacturing Company, 國興資訊股份有限公司",
+      "size": "lg",
+      "country": "Taiwan",
+      "continent": "Asia"
     },
     {
       "lat": 22.5,
@@ -1651,15 +1658,6 @@
       "color": "#fbbf24"
     },
     {
-      "lat": 25.0,
-      "lng": 121.6,
-      "label": "Taipei",
-      "detail": "29 developers · https://www.cycraft.com/, Taiwan Semiconductor Manufacturing Company, 國興資訊股份有限公司",
-      "size": "lg",
-      "country": "Taiwan",
-      "continent": "Asia"
-    },
-    {
       "lat": -6.2,
       "lng": 106.8,
       "label": "Indonesia",
@@ -1672,7 +1670,7 @@
       "lat": -33.9,
       "lng": 151.2,
       "label": "Australia",
-      "detail": "26 developers · InfoTrack, Transmax, Wallaby.js",
+      "detail": "25 developers · InfoTrack, Transmax, Wallaby.js",
       "size": "lg",
       "country": "Australia",
       "continent": "Oceania"
@@ -1744,6 +1742,15 @@
       "continent": "Europe"
     },
     {
+      "lat": 40.4,
+      "lng": -3.7,
+      "label": "Madrid",
+      "detail": "16 developers · Innomerics, Marfeel, Protur Hotels",
+      "size": "lg",
+      "country": "Spain",
+      "continent": "Europe"
+    },
+    {
       "lat": 30.3,
       "lng": 120.2,
       "label": "Hangzhou",
@@ -1773,15 +1780,6 @@
       "color": "#fbbf24"
     },
     {
-      "lat": 40.4,
-      "lng": -3.7,
-      "label": "Madrid",
-      "detail": "15 developers · Innomerics, Marfeel, Protur Hotels",
-      "size": "lg",
-      "country": "Spain",
-      "continent": "Europe"
-    },
-    {
       "lat": 41.0,
       "lng": 29.0,
       "label": "Istanbul",
@@ -1809,6 +1807,16 @@
       "continent": "Europe"
     },
     {
+      "lat": 43.7,
+      "lng": -79.4,
+      "label": "Toronto",
+      "detail": "14 developers · Freelance, Microsoft, JC IT",
+      "size": "lg",
+      "country": "Canada",
+      "continent": "North America",
+      "color": "#60a5fa"
+    },
+    {
       "lat": 56.1,
       "lng": -106.3,
       "label": "Canada",
@@ -1825,16 +1833,6 @@
       "size": "lg",
       "country": "Austria",
       "continent": "Europe"
-    },
-    {
-      "lat": 43.7,
-      "lng": -79.4,
-      "label": "Toronto",
-      "detail": "13 developers · Freelance, Microsoft, JC IT",
-      "size": "lg",
-      "country": "Canada",
-      "continent": "North America",
-      "color": "#60a5fa"
     },
     {
       "lat": 21.0,
@@ -1904,7 +1902,7 @@
       "lat": 30.7,
       "lng": 104.1,
       "label": "Chengdu",
-      "detail": "10 developers · X company, Merck, http://www.goludo.xyz/",
+      "detail": "10 developers · X company, Merck, FinTech",
       "size": "lg",
       "country": "China",
       "continent": "Asia"
@@ -2000,5 +1998,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-07T18:46:04Z"
+  "lastUpdated": "2026-12-10T18:58:18Z"
 }

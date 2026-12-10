@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-07 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-10 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -1136,7 +1136,7 @@ The panes are running PowerShell 7 (the psmux default shell), and `capture-pane`
 
 ```console
 $ tmux capture-pane -p -t tutaDev:editor.0
-PS C:\Users\godwin\projects\api> echo hello from pane 0
+PS C:\Users\you\projects\api> echo hello from pane 0
 hello
 from
 pane
@@ -1259,7 +1259,7 @@ shstr runs findstr
 ```console
 $ tmux send-keys -t tutaQ 'echo "pid=$PID home=$HOME"' Enter
 $ tmux capture-pane -p -t tutaQ | grep pid=
-pid=27140 home=C:\Users\godwin
+pid=27140 home=C:\Users\you
 ```
 
 Chaining several commands in one invocation uses `\;` in bash and `` `; `` in PowerShell, because each shell treats a bare `;` as its own separator. See [Scripting](../scripting.md) for more.
@@ -1274,11 +1274,11 @@ tmux list-panes -s -t "$S" -F '#{window_index}.#{pane_index} #{pane_current_comm
 tmux if-shell -F '#{==:#{session_name},tutaR}' 'display-message -p format-yes' 'display-message -p format-no'
 ```
 
-`#{pane_current_path}` returns a Windows path on Windows (`C:\Users\godwin\projects\api`). In Git Bash, convert it when you need a POSIX path:
+`#{pane_current_path}` returns a Windows path on Windows (`C:\Users\you\projects\api`). In Git Bash, convert it when you need a POSIX path:
 
 ```console
 $ cygpath -u "$(tmux display-message -p -t tutaR '#{pane_current_path}')"
-/c/Users/godwin/Documents/workspace/psmux
+/c/Users/you/Documents/workspace/psmux
 ```
 
 ## wait-for, pipe-pane and run-shell from a script
@@ -1301,7 +1301,7 @@ tmux pipe-pane -t "$S"       # no argument turns the pipe off
 ```
 
 ```console
-$ grep -c piped-line-1 "C:/Users/godwin/AppData/Local/Temp/pane.log"
+$ grep -c piped-line-1 "C:/Users/you/AppData/Local/Temp/pane.log"
 2
 ```
 
@@ -1642,7 +1642,7 @@ Output of a real run (6.6 seconds end to end, including three new windows and th
 api finished
 web finished
 tests finished
-0:hub SUPERFLOW cmd=pwsh
+0:hub DEVBOX cmd=pwsh
 1:api agent: api cmd=pwsh
 2:web agent: web cmd=pwsh
 3:tests agent: tests cmd=pwsh
@@ -2438,7 +2438,8 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `@kill-descendants` | Bool | `on` | Terminate a self-exited pane shell's background children (psmux extension) |
 | `@mouse-force` | Bool | `off` | Pane scoped only (`set-option -p -t %N @mouse-force on`). Forward the wheel into this pane even though its application registered for the mouse through neither channel psmux can see. psmux normally forwards only to a pane that asked, either by sending a mouse DECSET or by holding `ENABLE_MOUSE_INPUT` on its console, and it keeps that authorization for as long as the process that earned it is alive, so a `node` child entering raw mode can no longer take it away. Some applications never register through either channel on Windows: conhost can swallow their DECSET before psmux parses it, and libuv raw mode leaves their console without the mouse bit. Set this for that pane. Leave it off for panes running programs that do not read the mouse, which receive the report as literal keystrokes (psmux extension) |
 | `aggressive-resize` | Bool | `off` | Resize to smallest client |
-| `window-size` | Str | `latest` | `largest`, `smallest`, `manual`, `latest` |
+| `window-size` | Choice | `latest` | `largest`, `smallest`, `manual`, `latest`; any other value is refused. `manual` keeps each window at its own manual size, the size it was made at or the last `resize-window`, and makes new windows at `default-size` |
+| `default-size` | Str | `120x30` | `WIDTHxHEIGHT` of a session made with `new-session -d`, of a new window when no client is attached, and of every new window under `window-size manual`. `new-session -x`/`-y` replace its parts and become that session's own value. tmux defaults it to `80x24` |
 | `destroy-unattached` | Bool | `off` | Exit server when no clients attached |
 | `exit-empty` | Bool | `on` | Exit server when all windows closed |
 | `set-titles` | Bool | `off` | Update terminal title |
@@ -5629,7 +5630,7 @@ Which store a write lands in follows the option NAME, as in tmux, so `setw statu
 
 Before #648 psmux kept a single ordinary option store and `-w` selected the same map as `-g`. The visible symptom was a reporting one (`zero=on one=on global=on`), but the pane reaper read that one flag for every window, so ordinary panes in an untargeted window stopped closing after `exit`. `-t` also dropped the window NAME and acted on the active window; it now resolves names, indices, `@id` and tmux's symbolic window spellings on the CLI, TCP, command-prompt and config-file routes alike.
 
-Two window options keep a dedicated field alongside the table because other code reads them directly: `automatic-rename` still reports `off` for a window born with `-n NAME` (#266) and `window-size` still drives `resize-window`. Both stay in step with the table on a write and on a `-u`.
+Two window options keep a dedicated field alongside the table because other code reads them directly: `automatic-rename` still reports `off` for a window born with `-n NAME` (#266) and `window-size` still drives `resize-window`. Both stay in step with the table on a write and on a `-u`. A write or `-u` of one window's `window-size` sizes the windows again at once, as a global one does, and a window under `manual` returns to its own manual size: the size it was made at, or the last `resize-window`.
 
 ### Session-scoped Options
 
@@ -5905,6 +5906,12 @@ set -g @kill-descendants off
 ```
 
 Explicit `kill-pane`, `kill-window`, `kill-session` and `kill-server` always terminate the pane's full process tree regardless of this option. If the server crashes, every pane's tree ends with it, as tmux's panes get SIGHUP; only a program started with `Start-Process` from the Store pwsh runs outside that tree and survives. See the Background Processes section in [configuration.md](configuration.md) for details.
+
+### `default-size`: 120x30, not 80x24
+
+`default-size` sizes what no client sizes, as in tmux: a session made with `new-session -d`, a new window when no client is attached, and every new window while `window-size` is `manual`. `new-session -x` and `-y` replace its width or height and become that session's own `default-size`.
+
+tmux defaults it to `80x24`. psmux defaults it to `120x30`, the size a session without a client has always had in psmux, so scripts that start a detached session keep the size they had. `-x` or `-y` alone takes the other part from `default-size`, so `new-session -d -x 90` makes 90x30 where tmux makes 90x24. Put `set -g default-size 80x24` in the config for the tmux size.
 
 ### `default-terminal`: keep `xterm-256color` on Windows
 
