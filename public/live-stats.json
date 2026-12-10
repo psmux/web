@@ -1,6 +1,6 @@
 {
-  "stars": 3969,
-  "forks": 279,
+  "stars": 3971,
+  "forks": 278,
   "contributors": 56,
   "topContributors": [
     {
@@ -923,14 +923,14 @@
     },
     {
       "month": "2026-12",
-      "total": 3969
+      "total": 3971
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9911,
+      "followers": 9910,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -938,7 +938,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6212,
+      "followers": 6214,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -1325,12 +1325,12 @@
         "#1886",
         "#1594",
         "#842",
-        "#1538",
         "#519",
+        "#1538",
         "#937",
         "#647",
-        "#730",
         "#628",
+        "#730",
         "#467"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
@@ -1345,8 +1345,8 @@
         "#592",
         "#546",
         "#539",
-        "#775",
         "#591",
+        "#775",
         "#677",
         "#777",
         "#697",
@@ -1998,5 +1998,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-10T18:58:18Z"
+  "lastUpdated": "2026-12-10T22:08:48Z"
 }
