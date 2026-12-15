@@ -1,5 +1,5 @@
 {
-  "stars": 3971,
+  "stars": 3982,
   "forks": 278,
   "contributors": 56,
   "topContributors": [
@@ -7,13 +7,13 @@
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2369
+      "contributions": 2453
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 249
+      "contributions": 255
     },
     {
       "login": "computersrmyfriends",
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 32,
-  "companiesRepresented": 653,
+  "issues": 41,
+  "companiesRepresented": 654,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -160,10 +160,6 @@
     },
     {
       "name": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
-      "count": 1
-    },
-    {
-      "name": "backspacetokyo",
       "count": 1
     },
     {
@@ -298,6 +294,10 @@
       "name": "Wood Rodgers, Inc.",
       "count": 1,
       "logoUrl": "https://www.google.com/s2/favicons?domain=woodrodgers.com&sz=128"
+    },
+    {
+      "name": "8gi-foundation",
+      "count": 1
     },
     {
       "name": "Gonnector",
@@ -536,7 +536,7 @@
       "count": 1
     }
   ],
-  "universities": 91,
+  "universities": 92,
   "topUniversities": [
     {
       "name": "Tongji University",
@@ -870,6 +870,9 @@
     },
     {
       "name": "Nanjing University of Information Science and Technology"
+    },
+    {
+      "name": "NanJing University"
     }
   ],
   "starHistory": [
@@ -891,46 +894,46 @@
     },
     {
       "month": "2026-04",
-      "total": 1576
+      "total": 1574
     },
     {
       "month": "2026-05",
-      "total": 2264
+      "total": 2262
     },
     {
       "month": "2026-06",
-      "total": 2703
+      "total": 2701
     },
     {
       "month": "2026-07",
-      "total": 3080
+      "total": 3078
     },
     {
       "month": "2026-08",
-      "total": 3361
+      "total": 3359
     },
     {
       "month": "2026-09",
-      "total": 3556
+      "total": 3554
     },
     {
       "month": "2026-10",
-      "total": 3767
+      "total": 3765
     },
     {
       "month": "2026-11",
-      "total": 3917
+      "total": 3915
     },
     {
       "month": "2026-12",
-      "total": 3971
+      "total": 3982
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9910,
+      "followers": 9911,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -938,7 +941,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6214,
+      "followers": 6256,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -946,7 +949,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4845,
+      "followers": 4846,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -954,7 +957,7 @@
     {
       "login": "pcaversaccio",
       "name": "sudo rm -rf --no-preserve-root /",
-      "followers": 2199,
+      "followers": 2198,
       "title": "𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝐰𝐡𝐚𝐭'𝐬 𝐧𝐞𝐱𝐭.",
       "company": "",
       "highlight": false
@@ -962,7 +965,7 @@
     {
       "login": "dsherret",
       "name": "David Sherret",
-      "followers": 2137,
+      "followers": 2135,
       "title": "Prev @denoland",
       "company": "",
       "highlight": false
@@ -970,7 +973,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1915,
+      "followers": 1916,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -978,7 +981,7 @@
     {
       "login": "mehdihadeli",
       "name": "Mehdi Hadeli",
-      "followers": 1588,
+      "followers": 1591,
       "title": "Software Architect | OSS Contributor | AI Engineer | Microsoft MVP 💙",
       "company": "",
       "highlight": false
@@ -1002,7 +1005,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 1011,
+      "followers": 1014,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1010,7 +1013,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 897,
+      "followers": 904,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1018,7 +1021,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 892,
+      "followers": 893,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1026,7 +1029,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 831,
+      "followers": 833,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1034,7 +1037,7 @@
     {
       "login": "lovejiuwu",
       "name": "久雾",
-      "followers": 759,
+      "followers": 763,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1052,13 +1055,13 @@
       "name": "Satoru Higa",
       "followers": 755,
       "title": "GitHub Developer",
-      "company": "backspacetokyo",
+      "company": "",
       "highlight": false
     },
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 750,
+      "followers": 746,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1291,25 +1294,28 @@
       "issues": [
         "#15138",
         "#15309",
+        "#14053",
         "#4102",
-        "#13050",
         "#4564",
+        "#13050",
         "#2830",
         "#10945",
-        "#11559",
         "#10946",
+        "#11559",
+        "#16256",
         "#2619",
-        "#10627",
+        "#16200",
+        "#16273",
         "#10879",
+        "#10627",
         "#13062",
         "#10841",
         "#10836",
         "#10833",
         "#6266",
         "#5898",
-        "#8490",
-        "#14325",
-        "#4417"
+        "#16138",
+        "#8490"
       ],
       "context": "agent-worktrees: scope tmux/psmux configuration to worktree sessions; do not modify global config"
     },
@@ -1326,12 +1332,11 @@
         "#1594",
         "#842",
         "#519",
-        "#1538",
         "#937",
         "#647",
+        "#1538",
         "#628",
-        "#730",
-        "#467"
+        "#730"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
     },
@@ -1348,9 +1353,7 @@
         "#591",
         "#775",
         "#677",
-        "#777",
-        "#697",
-        "#670"
+        "#777"
       ],
       "context": "Windows psmux_smoke official_llxprt launch intermittently times out in new-session -d"
     },
@@ -1370,14 +1373,14 @@
     {
       "repo": "anthropics/claude-code",
       "issues": [
+        "#116540",
         "#104688",
         "#110939",
         "#110673",
         "#24384",
-        "#80569",
-        "#88127"
+        "#80569"
       ],
-      "context": "[BUG] Windows: `claude attach` in a psmux pane with no client attached takes no keystrokes from `tmux send-keys`, though other raw-mode programs there do"
+      "context": "[BUG] Psmux on Windows stopped working (\"tmux not POSIX\")"
     },
     {
       "repo": "libtmux/libtmux-cxx",
@@ -1401,15 +1404,6 @@
       "context": "Native Windows and WSL2"
     },
     {
-      "repo": "bmad-code-org/bmad-loop",
-      "issues": [
-        "#914",
-        "#921",
-        "#1061"
-      ],
-      "context": "retire _transportable's refusal of -X=value, -t... and -- once a psmux release carries the psmux/psmux#795 fix"
-    },
-    {
       "repo": "lamngockhuong/termote",
       "issues": [
         "#771",
@@ -1419,13 +1413,22 @@
       "context": "Zellij backend natively on Windows"
     },
     {
+      "repo": "openai/codex",
+      "issues": [
+        "#46412",
+        "#68013",
+        "#43082"
+      ],
+      "context": "Scrolling up or down in psmux interrupts the active Codex CLI turn and displays raw ANSI codes"
+    },
+    {
       "repo": "savoy9/tackle",
       "issues": [
-        "#88",
         "#12",
+        "#88",
         "#62"
       ],
-      "context": "opening an old agent session doesn't work."
+      "context": "Tackle: VS Code Extension for Task-Scoped Workspace Management"
     },
     {
       "repo": "ARCJ137442/anymate-cc",
@@ -1437,12 +1440,12 @@
       "context": "feat: cross-platform split-window support beyond tmux"
     },
     {
-      "repo": "CochranResearchGroup/codex-wake",
+      "repo": "bmad-code-org/bmad-loop",
       "issues": [
-        "#568",
-        "#775"
+        "#914",
+        "#921"
       ],
-      "context": "Qualify current tab and session management on native Windows psmux"
+      "context": "retire _transportable's refusal of -X=value, -t... and -- once a psmux release carries the psmux/psmux#795 fix"
     }
   ],
   "dotfilesRepos": [
@@ -1549,7 +1552,7 @@
       "lat": 36.4,
       "lng": 127.0,
       "label": "South Korea",
-      "detail": "89 developers · Korea Advanced Institute of Science & Technology (KAIST), Gonnector, Layoff-Labs",
+      "detail": "90 developers · Korea Advanced Institute of Science & Technology (KAIST), Gonnector, Layoff-Labs",
       "size": "lg",
       "country": "South Korea",
       "continent": "Asia",
@@ -1568,7 +1571,7 @@
       "lat": 35.7,
       "lng": 139.7,
       "label": "Tokyo",
-      "detail": "72 developers · backspacetokyo, Peking University, Sakane Dev Studio",
+      "detail": "72 developers · Peking University, Sakane Dev Studio, ALTENTER LLC.",
       "size": "lg",
       "country": "Japan",
       "continent": "Asia",
@@ -1679,7 +1682,7 @@
       "lat": 52.4,
       "lng": -1.5,
       "label": "United Kingdom",
-      "detail": "21 developers · Pixel Inspiration, everstack, newscred",
+      "detail": "22 developers · Pixel Inspiration, Sivaguru Insights Ltd., everstack",
       "size": "lg",
       "country": "United Kingdom",
       "continent": "Europe"
@@ -1695,6 +1698,16 @@
       "color": "#60a5fa"
     },
     {
+      "lat": 40.7,
+      "lng": -74.0,
+      "label": "New York",
+      "detail": "19 developers · Gentrace, NomosArtificial, Microsoft",
+      "size": "lg",
+      "country": "United States",
+      "continent": "North America",
+      "color": "#60a5fa"
+    },
+    {
       "lat": 52.2,
       "lng": 21.0,
       "label": "Warsaw",
@@ -1703,16 +1716,6 @@
       "country": "Poland",
       "continent": "Europe",
       "color": "#fbbf24"
-    },
-    {
-      "lat": 40.7,
-      "lng": -74.0,
-      "label": "New York",
-      "detail": "18 developers · Gentrace, NomosArtificial, Microsoft",
-      "size": "lg",
-      "country": "United States",
-      "continent": "North America",
-      "color": "#60a5fa"
     },
     {
       "lat": 51.5,
@@ -1742,6 +1745,16 @@
       "continent": "Europe"
     },
     {
+      "lat": 55.8,
+      "lng": 37.6,
+      "label": "Moscow",
+      "detail": "16 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
+      "size": "lg",
+      "country": "Russia",
+      "continent": "Europe",
+      "color": "#fbbf24"
+    },
+    {
       "lat": 40.4,
       "lng": -3.7,
       "label": "Madrid",
@@ -1768,16 +1781,6 @@
       "size": "lg",
       "country": "United States",
       "continent": "North America"
-    },
-    {
-      "lat": 55.8,
-      "lng": 37.6,
-      "label": "Moscow",
-      "detail": "15 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
-      "size": "lg",
-      "country": "Russia",
-      "continent": "Europe",
-      "color": "#fbbf24"
     },
     {
       "lat": 41.0,
@@ -1856,7 +1859,7 @@
       "lat": -23.5,
       "lng": -46.6,
       "label": "Sao Paulo",
-      "detail": "12 developers · XP Inc., UNESA, Trela",
+      "detail": "12 developers · XP Inc., UNESA, familywell",
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
@@ -1998,5 +2001,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-10T22:08:48Z"
+  "lastUpdated": "2026-12-15T00:54:31Z"
 }
