@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-15 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-17 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -713,7 +713,7 @@ See [claude-code.md](claude-code.md) for detailed setup and troubleshooting.
 - `choose-session` (`Prefix + s`): browse sessions only, same live preview support
 - `choose-buffer` (`Prefix + =`): pick from paste buffers with preview
 - `choose-client`: view connected clients
-- `customize-mode`: interactive options editor
+- `customize-mode`: interactive options editor with a [search and a filter](keybindings.md#customize-mode-customize-mode)
 - **Digit-jump** (all pickers): type a number and press `Enter` to jump directly to that row (1-based). A `go to N` indicator appears at the bottom; `Backspace` edits the number, `Esc` cancels. Every row is numbered so the mapping is visible at a glance. See [keybindings.md](keybindings.md#picker-navigation-choose-session-choose-tree-choose-buffer-list-keys-customize) for the full key reference.
 
 ## Multi-Shell Support
@@ -2390,7 +2390,7 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `prefix` | Key | `C-b` | Prefix key |
+| `prefix` | Key | `C-b` | Prefix key. The case of a Ctrl letter counts as in tmux 3.8: `C-a` is `Ctrl+a`, `C-A` is `Ctrl+Shift+a`, `^A` is `C-a` (see [Ctrl and the case of a letter](keybindings.md#ctrl-and-the-case-of-a-letter)) |
 | `prefix2` | Key | `none` | Secondary prefix key (optional) |
 | `base-index` | Int | `0` | First window number |
 | `pane-base-index` | Int | `0` | First pane number |
@@ -2422,7 +2422,7 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `program-status` | Bool | `off` | psmux extension. Accept OSC 7501 program status reports and answer its capability query. Off, OSC 7501 is ignored and the query draws no reply. See [program-status.md](program-status.md) |
 | `alternate-screen` | Bool | `on` | Honour the DEC 47 / 1049 alternate screen. Set `off` so full screen program output lands in the scrollback instead of being discarded on exit. See [Alternate Screen](#alternate-screen) |
 | `mode-keys` | Str | `emacs` | `vi` or `emacs` |
-| `status-keys` | Str | | Editing style at the command prompt. Only the literal `vi` is checked; any other value (including unset) keeps emacs style editing |
+| `status-keys` | Str | | Editing style at the command prompt and the prompts of `customize-mode`. Only the literal `vi` is checked; any other value (including unset) keeps emacs style editing |
 | `copy-mode-line-numbers` | Str | `off` | Line number gutter in copy mode: `off`, `default`, `absolute`, `relative`, `hybrid`. See [Copy Mode Line Numbers](#copy-mode-line-numbers) |
 | `wrap-search` | Bool | `on` | Wrap copy-mode searches around the ends of the scrollback. Set `off` to stop at the first or last match |
 | `renumber-windows` | Bool | `off` | Auto-renumber windows on close |
@@ -3242,6 +3242,7 @@ hatch you want for one invocation rather than forever.
 | `PSMUX_CONFIG_FILE` | Replaces the config file search entirely. Set for you by `psmux -f <file>`. A leading `~` is expanded |
 | `PSMUX_DATA_DIR` | Absolute path of the directory that holds the server registry (`.port`, `.key`, `.sid`, `.pid` files), logs and other runtime state, instead of `~\.psmux`. Two data directories are fully independent: each has its own single server guard, so both can hold a session of the same name, including the `__warm__` standby. Must be absolute and non empty |
 | `PSMUX_DEFAULT_SESSION` | Session name used when nothing else determines one |
+| `PSMUX_CLAUDE_COMPAT` | `0` (or `off`, `false`, `no`) stops psmux answering `/bin/sh` to Claude Code's own `show-options -gv default-shell` check, so its teammates run in process again. Default on; see [Claude Code](claude-code.md#the-default-shell-check-claude-code-21346-and-later) |
 | `PSMUX_SESSION_NAME` | Target session for a bare `psmux` or a control mode invocation. psmux also sets this itself when it spawns |
 | `PSMUX_TARGET_SESSION` | Session that CLI commands address when you give no `-t`. Exported into panes, which is how a command run inside a pane knows where it is |
 | `PSMUX_TARGET_FULL` | The full `session:window.pane` target string for CLI commands. Set by the global `-t` parse |
@@ -3963,8 +3964,44 @@ Key bindings are **case-sensitive**, matching tmux behavior:
 
 - `bind-key t` binds to lowercase `t` (just press `t`)
 - `bind-key T` binds to uppercase `T` (`Shift+t`)
+- `bind-key -n M-c` binds `Alt+c`, and `bind-key -n M-C` binds `Alt+Shift+c`: they are two keys,
+  as in tmux, and `M-S-c` names the same key as `M-C`
+- `bind-key C-a` binds `Ctrl+a`, and `bind-key C-A` binds `Ctrl+Shift+a`: two keys, as in tmux 3.5
+  and later, and `C-S-a` names the same key as `C-A`. Only the short caret form folds the case:
+  `^A` and `^a` both name `C-a`
+
+### Ctrl and the case of a letter
+
+tmux 3.8 keeps the case of the letter after `C-` (`C-A` is not `C-a`) on every route, and psmux
+does the same in a config file, `source-file`, `bind-key` and `unbind-key` from the command line,
+the command prompt, `set -g prefix` / `prefix2` and `list-keys`, in both server modes. On
+Windows the keys you press map to them like this:
+
+| You press | psmux reads | Fires |
+|-----------|-------------|-------|
+| `Ctrl+a` | `C-a` | `bind C-a`, `bind ^A`, prefix `C-a` |
+| `Ctrl+a` with Caps Lock on | `C-a` | the same: Caps Lock never changes a Ctrl key |
+| `Ctrl+Shift+a` | `C-A` | `bind C-A`, `bind C-S-a`, prefix `C-A` |
+
+A terminal on Linux or macOS sends the same byte (0x01) for `Ctrl+a` and `Ctrl+Shift+a`, so in
+tmux there `bind C-A` usually never fires; with extended keys on, tmux sees `Ctrl+Shift+a` as
+`C-S-A` or `C-S-a`, depending on the terminal. The Windows console always reports Shift, so psmux
+gives that key the `C-A` name instead of leaving it unbound.
+
+`send-keys C-A`, `send-keys C-a` and `send-keys ^A` all write 0x01 to the pane, as in tmux.
+`send-keys ^A` used to type the two characters `^` and `A`; use `send-keys -l ^A` for that text.
+
+**Changed in this release.** psmux used to read `C-A` in a config file as `C-a`, as tmux 3.4 and
+older did. A config written for that, such as `set -g prefix C-A` or `bind C-A send-prefix`,
+now names `Ctrl+Shift+a`, and `list-keys` prints it as `C-A`. Write `C-a` (or `^A`) to keep the
+old meaning.
 
 This is essential for plugins like PPM (`Prefix+I`/`Prefix+U`) and psmux-sensible (`Prefix+R`).
+
+Quotes inside a key name are removed as tmux's config parser removes them, so in a config file,
+a `source-file` or at the command prompt `bind-key -n M-'!' ...` binds `M-!`, the same key as
+`bind-key -n 'M-!' ...`. A quote that is the key itself is written inside the other quotes
+(`bind-key -n "M-'" ...`) or with a backslash (`bind-key -n M-\" ...`).
 
 ## Key Tables
 
@@ -4222,36 +4259,48 @@ Open with `Prefix + ?`. This overlay scrolls a rendered list, it has no selectio
 
 ### Customize Mode (customize-mode)
 
-An interactive options editor. Navigation keys apply while browsing; a separate set applies once you
-press `Enter` on an option and start editing its value.
+An interactive options editor. Navigation keys apply while browsing. `Enter` on an option opens its
+value in a prompt, and the search and the filter are prompts too.
 
 Browsing:
 
 | Key | Action |
 |-----|--------|
-| `Up` / `k` / `h` | Move selection up |
-| `Down` / `j` / `l` | Move selection down |
-| `PageUp` / `PageDown` | Move selection by 20 rows |
+| `Up` / `k` / `h` / `Ctrl+p` | Move selection up |
+| `Down` / `j` / `l` / `Ctrl+n` | Move selection down |
+| `PageUp` / `Ctrl+b`, `PageDown` / `Ctrl+f` | Move selection by 20 rows |
 | `g` / `Home` | Jump to the first option |
 | `G` / `End` | Jump to the last option |
 | `1`..`9`, `0` | Append digit to the jump buffer |
 | `Backspace` | Edit the jump buffer |
 | `Enter` | Edit the highlighted option, or jump to the jump buffer index if non-empty |
 | `d` | Reset the highlighted option to its built in default |
-| `/` | Clear the active option filter |
-| `Esc` / `q` | Close the editor |
+| `/` / `?` / `Ctrl+s` | Search: select the next option whose name holds the text |
+| `n` / `N` | Repeat the search forward / backward |
+| `f` | Filter: show only the options whose name holds the text |
+| `c` | Clear the filter |
+| `Esc` / `q` / `Ctrl+g` | Close the editor |
 
-Editing a value:
+In a prompt (the value, the search or the filter):
 
 | Key | Action |
 |-----|--------|
-| Any character | Insert at the cursor |
-| `Backspace` | Delete the character before the cursor |
-| `Enter` | Confirm the new value |
-| `Esc` | Cancel and keep the old value |
+| Any character, or a paste | Insert at the cursor (the first line of a paste) |
+| `Left` / `Ctrl+b`, `Right` / `Ctrl+f` | Move by a character |
+| `Alt+b` / `Ctrl+Left`, `Alt+f` / `Ctrl+Right` | Move by a word |
+| `Home` / `Ctrl+a`, `End` / `Ctrl+e` | Move to the start / the end |
+| `Backspace` / `Ctrl+h`, `Delete` / `Ctrl+d` | Delete the character before / at the cursor |
+| `Ctrl+w` | Cut the word before the cursor |
+| `Ctrl+k`, `Ctrl+u` | Delete to the end / everything |
+| `Ctrl+y` | Insert what `Ctrl+w` cut, or the first line of the top paste buffer |
+| `Ctrl+t` | Swap the two characters at the cursor |
+| `Enter` | Set the value, search, or filter |
+| `Esc` / `Ctrl+c` / `Ctrl+g` | Close the prompt and change nothing |
 
-Note on `/`: it only clears a filter that is already set. There is no way to type a new filter from
-inside the overlay, so `/` on an unfiltered list does nothing.
+With `status-keys vi`, `Esc` enters the command mode the command prompt has, and `q` there closes the
+prompt.
+
+A search in lower case ignores case, and wraps around at the end of the list. The filter ignores case.
 
 ### Menu Overlay (display-menu)
 
@@ -4632,8 +4681,8 @@ Key names for `bind-key` and `send-keys`:
 | Function keys | `F1` through `F12` |
 | Special keys | `Enter`, `Tab`, `Escape`, `Space`, `Backspace` |
 | Navigation | `Home`, `End`, `PageUp`, `PageDown`, `Insert`, `Delete` |
-| Ctrl modifier | `C-a` through `C-z`, `C-Space` |
-| Alt modifier | `M-a` through `M-z`, `M-Left`, `M-Right`, etc. |
+| Ctrl modifier | `C-a` through `C-z`, `C-Space`; `C-A` through `C-Z` are `Ctrl+Shift` (see [Ctrl and the case of a letter](#ctrl-and-the-case-of-a-letter)); `^a` or `^A` is `C-a` |
+| Alt modifier | `M-a` through `M-z`, `M-A` through `M-Z` (`Alt+Shift`), `M-!` and other punctuation, `M-Left`, `M-Right`, etc. |
 | Shift+key | Use uppercase letter: `T` for `Shift+t` |
 | Shift+Enter | `S-Enter` (sends proper escape sequence) |
 | Shift+Tab | `BTab` (sends `ESC [ Z`) |
@@ -5616,9 +5665,10 @@ psmux new-session -d -s s -n zero
 psmux new-window  -d -t "s:" -n one
 psmux set-option -w -t "s:zero" remain-on-exit on
 
-psmux show-options -w -v -t "s:zero" remain-on-exit   # on
-psmux show-options -w -v -t "s:one"  remain-on-exit   # off  (inherited)
-psmux show-options -g -v remain-on-exit               # off  (untouched)
+psmux show-options -w -v -t "s:zero" remain-on-exit     # on
+psmux show-options -w -v -t "s:one"  remain-on-exit     # nothing, the window has no value of its own
+psmux show-options -w -v -A -t "s:one" remain-on-exit   # off  (inherited)
+psmux show-options -g -v remain-on-exit                 # off  (untouched)
 ```
 
 The chain is pane, then window, then global, the way tmux resolves an option. `-wg` writes the global window table, `-w -u` removes one window's entry so it inherits again, and `-p` still outranks `-w` on the pane that has it. `show-options -w -A` marks every inherited entry with tmux's `*`:
@@ -5648,7 +5698,7 @@ psmux set -u -t pr prefix          # global C-a, session C-a again
 
 What "global" means: psmux runs one server per session, so the global table is global to that session's server, the same as `set-environment -g`. A `set -g` sent to one session never reaches a session in another server, and it never did.
 
-Scope follows the option name, as in tmux: only options tmux keeps per session (`prefix`, `status-left`, `key-table`, `mouse`, and the other session options) get a session value. Server and window options keep the stores they had, and a `@user` option has a table for every scope (next section). A startup config runs before the session has a window, so a `set` line without `-g` there keeps landing in the global table, the rule an untargeted `-w` line follows; the command prompt, key bindings and a runtime `source-file` write the session's value. Two differences from tmux remain: a session that sets nothing still lists every option under `show` (tmux lists only the session's own entries there), and `show -v <name>` prints the inherited value where tmux prints nothing, so existing scripts keep working.
+Scope follows the option name, as in tmux: only options tmux keeps per session (`prefix`, `status-left`, `key-table`, `mouse`, and the other session options) get a session value. Server and window options keep the stores they had, and a `@user` option has a table for every scope (next section). A startup config runs before the session has a window, so a `set` line without `-g` there keeps landing in the global table, the rule an untargeted `-w` line follows; the command prompt, key bindings and a runtime `source-file` write the session's value. Two differences from tmux remain: a session that sets nothing still lists every option under `show` (tmux lists only the session's own entries there), and `show -v <name>` of a built in session option prints the inherited value where tmux prints nothing, so existing scripts keep working.
 
 ### User Options (`@name`)
 
@@ -6134,9 +6184,9 @@ This is the reference for the commands **psmux itself** accepts and the flags **
 | `show-environment` | `showenv` | `gsht:` | CLI, SRV, CFG, CTL |
 | `show-hooks` | *(none)* | `gpwt:` | CLI, SRV, CFG, CTL |
 | `show-messages` | `showmsgs` | none | CLI, SRV, CFG, CTL |
-| `show-options` | `show`, `show-option` | `Agpqsvwt:` plus `--` | CLI, SRV, CFG, CTL |
+| `show-options` | `show`, `show-option` | `AF:gHpqsvwt:` plus `--` | CLI, SRV, CFG, CTL |
 | `show-prompt-history` | `showphist` | none | SRV |
-| `show-window-options` | `showw`, `show-window-option` | `Agpqsvwt:` plus `--` | CLI, SRV, CFG, CTL |
+| `show-window-options` | `showw`, `show-window-option` | `AF:gHpqsvwt:` plus `--` | CLI, SRV, CFG, CTL |
 | `source-file` | `source` | `t:Fnqv` | CLI, SRV, CFG, CTL |
 | `split-window` | `splitw` | `hvdPZc:e:F:l:p:T:t:` | CLI, SRV, CFG, CTL |
 | `start-server` | `start`, `warmup` | none | CLI, SRV, CFG |
@@ -6504,9 +6554,9 @@ A psmux extension that creates a pane floating above the tiled layout.
 - Not accepted: `-F`. Since #553 any flag outside the accepted set is rejected with `unknown flag -X` at exit 1 instead of being silently dropped while the write lands.
 
 **show-options** (`show`, `show-option`) and **show-window-options** (`showw`, `show-window-option`)
-- Boolean: `-A` (include inherited), `-g` (global), `-s` (server scope), `-w` (window scope), `-p` (pane scope, #580), `-v` (value only), `-q` (quiet)
-- Value: `-t` (window selector)
-- `-w` reads the target window's table with the global as its parent, so `show-options -w -v -t s:zero remain-on-exit` answers for **that** window (#648). psmux prints the resolved value where tmux prints a blank for a window option the window never set; that is what tmux's own `show -wA -v` prints, and libtmux and tmuxp probe window scope expecting an answer (#321). `-A` adds tmux's inheritance marker, so `show-options -w -A` appends `*` to the NAME of every option the window inherits and leaves a window-local one unmarked:
+- Boolean: `-A` (include inherited), `-g` (global), `-H` (list the hooks too), `-s` (server scope), `-w` (window scope), `-p` (pane scope, #580), `-v` (value only), `-q` (quiet)
+- Value: `-t` (window selector), `-F <format>` (tmux 3.8: the line printed for each option, see [Options one by one](scripting.md#options-one-by-one-show-options--f))
+- `-w` reads the target window's table with the global as its parent, so `show-options -w -v -t s:zero remain-on-exit` answers for **that** window (#648). A named option the window never set prints nothing, as in tmux, and `show -wA -v` prints the value it inherits (#1175). `pane-base-index`, `base-index` and `mouse` print the inherited value without `-A` too, because libtmux and tmuxp probe them at window scope expecting an answer (#321). `-A` adds tmux's inheritance marker, so `show-options -w -A` appends `*` to the NAME of every option the window inherits and leaves a window-local one unmarked:
 
 ```text
 psmux set-option -w -t s:zero remain-on-exit on
@@ -6514,11 +6564,15 @@ psmux show-options -w -A -t s:zero   # remain-on-exit on
 psmux show-options -w -A -t s:one    # remain-on-exit* off
 ```
 - A bare `show-options -s` lists the server-scope options and the `@name` options set with `-s` only, as tmux does (#618, #1153). Before that fix the flag was parsed and then ignored, so it printed the whole store, session options included. A named query such as `show-options -s escape-time` ignores `-s`, which is what tmux does for a table option too.
-- `-v` prints the value and nothing else in every scope, including `-p` (#647). A named `-p` query answers for that one option; before this fix it ignored both the name and `-v` and printed the whole pane store as `name value` pairs, so a script comparing stdout with `on` never matched. An option that is not set in the pane's own store prints nothing at exit 0, matching tmux; `-A` falls back to the inherited value and marks it with `*` when the name is printed. A bare `show-options -p` still lists the whole store (#580).
+- `-v` prints the value and nothing else in every scope, including `-p` (#647). An option that is not set in the pane's own store prints nothing at exit 0, matching tmux; `-A` falls back to the inherited value and marks it with `*` when the name is printed. A bare `show-options -p` lists the whole store (#580).
+- `-p` reads the pane's own table, and with `-A` its window's and the global window one, never the session's: `show-options -pA @name` is `invalid option: @name` for a value only the session holds. A name that is not a pane option is read from the table it belongs to, and `-s` comes before `-p`.
+- `-H` adds the hooks of the scope to a listing, as `show-hooks` prints them. A hook is an option, so `show-options -g <hook>` prints its commands with or without `-H`.
+- `-q` prints nothing at exit 0 for an option that is not there, and for a `-t` that names nothing. A wrong flag is still an error.
+- A wrong command line (`unknown flag -X`, `too many arguments (need at most 1)`) is refused on every route. Flags after the option name are accepted, which tmux does not do.
 - A named `@name` query answers for the table the flags pick: `-s` the server's, `-g` the global one, no flag the session's own. A name that table does not hold is `invalid option: @name` at exit 1; `-A` looks at the parent table too and marks the name with `*` (#1153).
 - Combined tokens are handled the same way as for `set-option`.
 - The singular aliases `show-option` and `show-window-option` are accepted on every layer (#586), so a `.tmux.conf` or plugin that uses tmux's singular spelling works unchanged.
-- Not accepted: `-H`. Since #553 flags outside `-A -g -p -q -s -v -w` (plus `-t <target>`) are rejected with `unknown flag -X` at exit 1.
+- `show-window-options` accepts the flags of `show-options`; tmux has only `-F`, `-g`, `-t` and `-v` there.
 
 **set-hook** and **show-hooks**
 - Boolean: `-u` (unset, also as `-gu` or `-ug`), `-a` (append, also as `-ga` or `-ag`), `-g` (global, accepted and absorbed)
@@ -8030,6 +8084,39 @@ one shell startup between all of them instead of one each. Measured over ten
 back to back `new-window` calls, that is nine creations at 15 to 30 ms and one
 at about 500 ms, against every second one costing 400 to 600 ms before.
 
+The surge's spares are not all started at once. At most one fewer than the
+logical processors may be booting together (three on a 4 processor machine;
+16 or more processors take a whole surge at once, as before), and the rest are
+started as earlier ones become ready. A pwsh 7 spare costs about a second of
+CPU, and a surge boots at normal priority, so eight starting together on a 4
+vCPU machine held every core for one to three seconds. The claimed pane was
+ready; what waited was the `psmux new-window` command the user had just run,
+which could not get the CPU to finish. Measured in the 4 vCPU farm VMs,
+interleaved, the same binary with `PSMUX_WARM_BOOT_CAP=99` as the old
+behaviour:
+
+| 4 vCPU VM, calm                                   | all at once (old) | three at a time |
+|---------------------------------------------------|-------------------|-----------------|
+| 2nd new-window of a run, p50 (10 reps)            | 885 ms            | 429 ms          |
+| test_pane_startup_perf, runs passing              | 0 of 5            | 4 of 5          |
+| test_creation_latency_gate, runs passing          | 5 of 5            | 5 of 5          |
+| ten back to back new-window, creations over 150 ms| 1 (0.9 to 1.9 s)  | 2 (0.3 to 0.5 s)|
+
+Under load (half the processors busy with normal priority loops) the second
+creation of a run still takes about 1.9 s either way: three shells at normal
+priority beside the load is still a full machine. Two other designs were
+measured and dropped. No surge at all on small machines kept the command fast
+under load too (second creation about 400 ms) but failed the back to back
+gate, 3 to 7 of 10 creations over 150 ms, because each creation after the
+third waited for part of one refill. Surges booting below normal priority did
+the same or worse.
+
+`PSMUX_WARM_BOOT_CAP=<n>` sets the cap and `PSMUX_WARM_SURGE_MAX=<n>` (0 to
+8) the surge ceiling, both read when the server starts; a ceiling no deeper
+than `warm-pool-size` turns the surge off.
+`PSMUX_WARM_SURGE_MAX=<n>` (0 to 8) sets the ceiling by hand, read when the
+server starts.
+
 Concurrently, and genuinely so since
 [#686](https://github.com/psmux/psmux/issues/686). Every ConPTY spawn has to
 park the process's std handle slots for the length of its `CreateProcessW`, and
@@ -8050,6 +8137,113 @@ waits up to 250 ms for a spare that is already being spawned before cold
 spawning, which covers the slowest spawn at that concurrency. Over the ten call
 burst the two together took the p50 from 57 ms to about 25 ms and removed the
 450 to 550 ms outliers entirely.
+
+### Who creates the panes decides how a surge boots
+
+A surge's spares used to boot at normal priority whoever asked for the panes.
+A booting pwsh 7 is three or four busy threads, not one, so a surge puts about
+thirty runnable threads on a 4 processor machine, and a short process started
+meanwhile waits a whole round of that queue every time it wakes. Measured in a
+4 vCPU farm VM, a short `psmux` command run beside seven booting shells:
+
+| seven pwsh booting beside the command | calm   | loaded (2 busy loops) |
+|---------------------------------------|--------|-----------------------|
+| none (baseline)                       | 43 ms  | 48 ms                 |
+| at normal priority                    | 408 ms | 599 ms                |
+| below normal priority                 | 36 ms  | 46 ms                 |
+
+That short process is the `psmux new-window` a script has just run, and the
+script's own shell. An attached client is not affected the same way: it runs
+above normal already, and the user who pressed a key binding is looking at
+the new pane and waiting for its prompt.
+
+Below normal is not free either. A batch of spares then boots about a third
+slower on a quiet machine, because whatever runs at normal priority goes first
+(the antivirus scan of those very boots included), and four times slower
+beside a load. So the class of a surge can follow who is creating the panes. It is opt in:
+by default a surge boots at normal priority for every creator, as before.
+With `PSMUX_WARM_SURGE_CLASS=auto` in the server's environment:
+
+- `new-window` or `split-window` sent by a `psmux` (`tmux`, `pmux`) command:
+  the surge boots **below normal**, for 10 seconds after the last such
+  command. A spare claimed while it is still booting becomes a normal
+  priority pane at once when it is the only claimed shell still on its way to
+  a prompt; a further one keeps the lower priority until its prompt shows,
+  1.5 s at most. Every one raised at its claim put a batch of normal priority
+  boots beside the next command again (eight commands 944 ms against 385 ms);
+  none raised left the pane being waited on behind the caller's own commands
+  (prompt p90 956 ms against 464 ms).
+- a key binding of an attached client, control mode, or another program
+  speaking the socket protocol: the surge boots at normal priority, as before.
+
+Spares outside a surge boot below normal either way, as before, and every
+pane ends at normal priority: no pane keeps the lower class.
+
+Measured in the 4 vCPU farm VMs, one binary, the default against
+`PSMUX_WARM_SURGE_CLASS=auto`, interleaved, 6 runs each:
+
+| panes created by `psmux new-window` commands   | normal (default) | auto          |
+|------------------------------------------------|------------------|---------------|
+| the command, right after launch, p50 / p90     | 213 / 620 ms     | 86 / 194 ms   |
+| the command, settled pool, p50 / p90           | 63 / 348 ms      | 50 / 93 ms    |
+| eight commands back to back, total             | 1541 ms          | 519 ms        |
+| new pane to its prompt, settled, p50 / p90     | 71 / 1226 ms     | 97 / 405 ms   |
+| all eight prompts of that burst                | 1555 ms          | 2259 ms       |
+| the command under load, settled, p50 / p90     | 325 / 2051 ms    | 136 / 427 ms  |
+| eight commands back to back under load, total  | 4323 ms          | 1099 ms       |
+| new pane to its prompt under load, p50 / p90   | 328 / 2054 ms    | 420 / 656 ms  |
+
+Dropped after measuring: running the command itself above normal (30% at
+most, its parent shell still queues), holding each booting spare on one
+processor (the waits spread over more creations), and a below normal surge
+for every client (ten back to back creations over the raw socket: three
+waits over 150 ms where the normal surge has two, and 1.7 times the total
+under load).
+
+What it costs, and why it is not the default: in those command driven runs
+a pane's prompt p50 with a settled pool went from 71 to 97 ms (328 to 420 ms
+under load) and the eight prompts of the burst were all up after 2259 ms
+instead of 1555 ms, because their batch boots below normal. The p90 of the
+same prompts improved (1226 to 405 ms), and so did everything about the
+commands themselves. On a small machine driven by scripts or agents `auto` is
+usually the better trade; a user who mostly waits for prompts keeps the
+default.
+
+`PSMUX_WARM_SURGE_CLASS` takes `normal` (the default), `auto`, or `below`
+(below normal for every creator, key bindings included: ten back to back
+creations over the socket then show three waits over 150 ms where the normal
+surge has two). `PSMUX_WARM_CLAIM_RAISE_MS=<n>` sets how long a spare claimed
+while booting behind another waits for its prompt (0 raises it at the claim).
+Both are read when the server starts.
+
+### Idle spares can give their memory back (opt in)
+
+A pwsh that has reached its prompt holds about 94 MB of working set, nearly
+all of it pages its startup touched once. With `PSMUX_WARM_TRIM_MS=2000` in
+the server's environment, the pool hands that working set back to Windows
+(`EmptyWorkingSet`) two seconds after a spare shows its prompt, once. The
+pages stay on the standby list, so whatever the shell touches again is a soft
+fault. Only spares are trimmed, never a pane: with a session's own first pane
+trimmed as well, the first keys typed after the trim paid its soft faults
+(keystroke p99 over 40 keys 8 to 11.6 ms in 4 of 18 runs, against 1 of 18
+untrimmed).
+
+It is off by default (unset or `0`), which leaves every spare as it was.
+Measured in the 4 vCPU farm VMs:
+
+| measured                                               | default   | `PSMUX_WARM_TRIM_MS=2000` |
+|--------------------------------------------------------|-----------|---------------------------|
+| one session's whole tree, settled, working set         | 621 MB    | 344 to 353 MB             |
+| per extra window / pane, working set                   | 214 / 94 MB | 50 / 25 MB              |
+| three idle spares, working set                         | 260 MB    | 7 MB                      |
+| the claimed pane's shell afterwards                    | 90 MB     | 34 MB                     |
+| a creation served by a ready spare, raw socket, p50    | 27 ms     | 30 ms                     |
+| first command typed after claiming one, p50            | 151 ms    | 152 ms                    |
+| typing, per character p50                              | 16 to 19 ms | 16 to 19 ms             |
+
+Private bytes do not change (about 35 MB per shell); what comes back is
+resident memory. So it saves about 270 MB per session for about 3 ms on a
+creation that takes a trimmed spare.
 
 ### The third quick creation at depth two
 
@@ -9025,6 +9219,33 @@ psmux display-message -p "#{@theme}"           # nord
 
 A few options also have underscore aliases: `mode_keys`, `history_limit`, `alternate_screen`.
 
+### Options one by one (`show-options -F`)
+
+`show-options -F <format>` and `show-window-options -F <format>` (tmux 3.8) print one line per
+option, or per element of an array option, and the format says what is on it:
+
+```powershell
+psmux show-options -g -F '#{option_name}=#{option_value}' status-left   # status-left=[#S]
+psmux show-options -g -F '#{?option_is_user,#{option_name},}'           # the @names, other lines empty
+```
+
+| Variable | Description |
+|----------|-------------|
+| `#{option_name}` | Name of the option, without an array key |
+| `#{option_value}` | Value as it is stored, with no quotes added. Empty for an array with no element |
+| `#{option_array_key}` | Array key, if the line is for an array element |
+| `#{option_has_array_key}` | `1` if there is an array key |
+| `#{option_has_value}` | `0` for an array with no element, otherwise `1` |
+| `#{option_is_array}` | `1` if the option is an array |
+| `#{option_is_hook}` | `1` if the option is a hook |
+| `#{option_is_parent}` | `1` if `-A` took the value from the parent table, where the plain output has a `*` |
+| `#{option_is_string}` | `1` if the option is a string, `0` for a number, flag, choice, key or colour |
+| `#{option_is_user}` | `1` for an `@name` option |
+| `#{option_value_only}` | `1` if `-v` was given. `-v` changes nothing else when there is a format |
+
+The other variables describe the `-t` target. `-F` does not change which options are printed: the
+table and the names are chosen as they are without it. Outside `show-options` the variables are empty.
+
 ### Accepted but not yet meaningful
 
 These names are accepted by the format engine and always expand, but the value is a placeholder
@@ -9178,6 +9399,7 @@ psmux switch-client -t other-session
 psmux source-file ~/.psmux.conf
 psmux show-options
 psmux show-option -g status-left           # tmux's singular spelling works too (#586)
+psmux show-options -g -F '#{option_name} = #{option_value}'   # your own line for each option
 psmux set-option -g status-left "[#S]"
 
 # Flags parse only before the option name (#583): a dash-leading VALUE is data
@@ -11686,6 +11908,39 @@ Claude Code's standalone binary (the Bun SFE `claude.exe`) has two issues on Win
 
 2. **`teammateMode` default**: Early standalone binaries ignored `teammateMode: "tmux"` from `~/.claude/settings.json`, so psmux injects `--teammate-mode tmux` via a PowerShell wrapper function that's loaded in every pane. The injection only happens when you have NOT configured `teammateMode` yourself: if the key is present in your user settings (`~/.claude/settings.json` or `$env:CLAUDE_CONFIG_DIR\settings.json`), your project's `.claude/settings.json` / `.claude/settings.local.json` (searched upward from the current directory), managed settings, or an explicit `--teammate-mode` argument, psmux leaves the invocation untouched and your configuration wins.
 
+### The default-shell check (Claude Code 2.1.346 and later)
+
+From 2.1.346 Claude Code asks `tmux show-options -gv default-shell` before it splits a teammate pane,
+and when the answer does not look like a POSIX shell it runs every teammate in process instead,
+showing for a few seconds above its prompt:
+
+```
+Teammates are running in this session, not in panes. Panes need a tmux that reports a POSIX shell, so they aren't supported here, as under psmux.
+```
+
+Claude Code then launches each teammate with `respawn-pane -k -t %N -- /bin/sh -c "cd ... && exec env ... claude.exe ..."`
+whatever default-shell says, and psmux runs that `/bin/sh -c` line natively
+([#1077](https://github.com/psmux/psmux/issues/1077)). So psmux answers that one query with `/bin/sh` when, and only when:
+
+- the query is `show-options` with `-v` naming `default-shell` alone (the exact shape Claude Code sends),
+- the `tmux`/`psmux` process was started directly by `claude.exe` and carries one of the variables Claude Code puts
+  in its children (`AI_AGENT=claude-code...`, `CLAUDECODE=1`, `CLAUDE_CODE_ENTRYPOINT`),
+- the real default-shell is not already a POSIX path.
+
+Everything else sees the real value: you, your scripts and plugins, `display-message '#{default-shell}'`, a full
+`show-options -g` listing, and even a script that Claude Code's own shell tool runs (its parent is a shell, not
+`claude.exe`), so `$(tmux show -gv default-shell)` stays spawnable. The server's default-shell does not change and
+new windows still start your real shell.
+
+To turn it off, set `PSMUX_CLAUDE_COMPAT=0` in the environment Claude Code starts from, or for every pane:
+
+```tmux
+set-environment -g PSMUX_CLAUDE_COMPAT 0
+```
+
+Do not set `default-shell` to `/bin/sh` yourself as a workaround: psmux would then try to start `/bin/sh` for every new
+window and fail.
+
 ## Configuration Options
 
 These options can be set in `~/.psmux.conf` or at runtime:
@@ -13469,9 +13724,10 @@ same server goes over TCP to that session's listener, which this same loop
 serves, so it waits for its reply timeout; the server wide writes are delivered
 from connection threads for exactly that reason. A hook's `set` of a user
 option of a different session is different in some conditions. The known
-differences below give these conditions. The config is loaded once per
-session (as each per session server loads it), so a config's `run-shell` runs per
-session.
+differences below give these conditions. The config's options and bindings
+are read for each session, but its commands, run-shell and plugin scripts run
+once per server, in its first session, as tmux runs its config once (rounds
+27: sharedfix1 for the commands and plugins, r27-shB for run-shell).
 
 **Known differences from the per session model that are visible.** A single
 unsupported command answers `ERROR: unknown command: <name>`; whether the CLI then
@@ -14191,7 +14447,7 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
    Still refused. A one shot command gets `unknown command`; an attached client's
    binding, prompt or menu puts `not supported in shared server mode yet: <name>`
    on that session's status line instead of doing nothing (`refused.rs`):
-   new-pane (floats), link-window, unlink-window, lock-client, suspend-client,
+   link-window, unlink-window, lock-client, suspend-client,
    `refresh-client -f` from an attached client, the prompt
    history commands. The
    `router.rs` file also stops the internal request `__config-warnings`. An
@@ -14200,6 +14456,12 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
    forwarding, control mode bookkeeping) are dropped silently, as before.
    `tests-rs/test_issue798_shared_source_file.rs` keeps this list equal to
    what the router refuses.
+   Round 27: psmux's own `run-command` (a line run the way a binding runs
+   it) is served; a command the shared server refuses stays refused inside
+   it. A CLI command list after `new-session`
+   (`psmux new-session -d -s x \; split-window -t x`) runs on the new session
+   before the client attaches, as in the default mode; the shared CLI used to
+   read the list as the first pane's command.
    Round 26: detach-client is served. `-s S` runs in S (the line is routed
    there, `route.rs`) and detaches S's clients only; `-t C` detaches client C
    whichever session holds it; `-a` detaches every client of the server but
@@ -14282,6 +14544,33 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
    `tests/test_issue798_moved_pane_state.ps1`.
 7. Not done, design only: link-window and unlink-window between two
    sessions (stage 3). See "link-window, the plan" below.
+8. Round 27 (r27-shB), lines on a session's listener:
+   * `new-session` is served there. The startup config's job, a sourced
+     file, an if-shell branch and a script's TCP line send it there; the
+     router refused it, so a config's `new-session -d -s cfg` was
+     `unknown command: new-session` in config-warnings.log and made
+     nothing (tmux makes the session, cmd-new-session.c). The protocol
+     handler's arm runs it as in the default mode: a detached one shot
+     runs the CLI's `new-session` in the namespace, which reaches this
+     server's control listener; any other start hands the session over
+     through `forward_server_start`.
+   * `link-window` and `unlink-window` within one session run the default
+     mode's arms (copied into `dispatch`: a linked window is a new window
+     marked `linked_from`). A link whose `-s` or `-t` names another session
+     is still refused (`moves::cross_session_name`); item 7 stands.
+   * Still not done (step 3, #897 D): a held EMPTY server. `start-server`
+     only starts the shared server: the commands queued after it
+     (`start-server ; set -g exit-empty off`, `; source-file f ; new-session`)
+     are not run, the server exits when it has no session, and a command
+     that needs no session (`display-message -p '#{pid}'`, `show -g`,
+     `ls`, `kill-server`) finds no session to go to. The default mode
+     serves all of it through its `__warm__` standby. Two ways in: a hidden
+     standby session inside the shared server that the registry and the
+     CLI already treat as the namespace's held server, or a server command
+     route on the control listener with an AppState of its own. Tests:
+     test_issue734_start_server_query and test_issue1147 skip in shared
+     mode; ifshell_format, side_findings and followup_queue skip only the
+     empty server checks.
 
 ### link-window, the plan (round 24, not implemented)
 

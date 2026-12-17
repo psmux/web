@@ -1,19 +1,19 @@
 {
-  "stars": 3982,
-  "forks": 278,
+  "stars": 4000,
+  "forks": 279,
   "contributors": 56,
   "topContributors": [
     {
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2453
+      "contributions": 2599
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 255
+      "contributions": 270
     },
     {
       "login": "computersrmyfriends",
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 41,
-  "companiesRepresented": 654,
+  "issues": 49,
+  "companiesRepresented": 656,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -894,46 +894,46 @@
     },
     {
       "month": "2026-04",
-      "total": 1574
+      "total": 1572
     },
     {
       "month": "2026-05",
-      "total": 2262
+      "total": 2260
     },
     {
       "month": "2026-06",
-      "total": 2701
+      "total": 2699
     },
     {
       "month": "2026-07",
-      "total": 3078
+      "total": 3076
     },
     {
       "month": "2026-08",
-      "total": 3359
+      "total": 3356
     },
     {
       "month": "2026-09",
-      "total": 3554
+      "total": 3551
     },
     {
       "month": "2026-10",
-      "total": 3765
+      "total": 3762
     },
     {
       "month": "2026-11",
-      "total": 3915
+      "total": 3912
     },
     {
       "month": "2026-12",
-      "total": 3982
+      "total": 4000
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9911,
+      "followers": 9912,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -941,7 +941,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6256,
+      "followers": 6263,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -949,7 +949,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4846,
+      "followers": 4848,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -973,7 +973,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1916,
+      "followers": 1914,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -981,7 +981,7 @@
     {
       "login": "mehdihadeli",
       "name": "Mehdi Hadeli",
-      "followers": 1591,
+      "followers": 1589,
       "title": "Software Architect | OSS Contributor | AI Engineer | Microsoft MVP 💙",
       "company": "",
       "highlight": false
@@ -989,7 +989,7 @@
     {
       "login": "tarikguney",
       "name": "Tarik Guney",
-      "followers": 1427,
+      "followers": 1426,
       "title": "Principal Engineering Manager at @microsoft",
       "company": "microsoft",
       "highlight": false
@@ -1005,7 +1005,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 1014,
+      "followers": 1013,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1013,7 +1013,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 904,
+      "followers": 908,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1021,7 +1021,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 893,
+      "followers": 891,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1029,7 +1029,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 833,
+      "followers": 834,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1045,7 +1045,7 @@
     {
       "login": "dualface",
       "name": "dualface",
-      "followers": 758,
+      "followers": 759,
       "title": "20+ yrs in open source. Now building apps & games with an army of AI agents · Quick apps, kander & more OSS @ github.com",
       "company": "",
       "highlight": false
@@ -1061,7 +1061,7 @@
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 746,
+      "followers": 745,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1069,18 +1069,18 @@
     {
       "login": "prabirshrestha",
       "name": "Prabir Shrestha",
-      "followers": 735,
+      "followers": 733,
       "title": "GitHub Developer",
       "company": "Microsoft",
       "highlight": false
     }
   ],
-  "ecosystemRepos": 45,
+  "ecosystemRepos": 46,
   "ecosystemProjects": [
     {
       "name": "termote",
       "author": "lamngockhuong",
-      "stars": 80,
+      "stars": 81,
       "description": "Self-hosted PWA to control Claude Code, Codex, GitHub Copilot or any terminal from your phone or desktop. Single Go binary streaming tmux/psmux/Herdr sessions to xterm.js, native or in a container.",
       "category": "claude-code"
     },
@@ -1267,6 +1267,13 @@
       "category": "claude-code"
     },
     {
+      "name": "podmux",
+      "author": "zero8urn",
+      "stars": 0,
+      "description": "Agent Session View Using PSMux",
+      "category": "claude-code"
+    },
+    {
       "name": "Poor-Mans-Bootleg-tmux",
       "author": "NomadicSasquatch",
       "stars": 0,
@@ -1279,19 +1286,13 @@
       "stars": 0,
       "description": "psmux-related project",
       "category": "claude-code"
-    },
-    {
-      "name": "psmux-ai-resurrect",
-      "author": "crashbandicode",
-      "stars": 0,
-      "description": "Crash-safe psmux workspaces for Codex, Cursor Agent CLI, and Claude Code",
-      "category": "claude-code"
     }
   ],
   "crossRepoMentions": [
     {
       "repo": "ThomasMichon/copilot-extensions",
       "issues": [
+        "#16387",
         "#15138",
         "#15309",
         "#14053",
@@ -1305,8 +1306,8 @@
         "#16256",
         "#2619",
         "#16200",
-        "#16273",
         "#10879",
+        "#16273",
         "#10627",
         "#13062",
         "#10841",
@@ -1315,17 +1316,18 @@
         "#6266",
         "#5898",
         "#16138",
-        "#8490"
+        "#8490",
+        "#4417"
       ],
-      "context": "agent-worktrees: scope tmux/psmux configuration to worktree sessions; do not modify global config"
+      "context": "fix(agent-worktrees): WezTerm cold-launch should start wezterm-gui and strip inherited TMUX/PSMUX env"
     },
     {
       "repo": "takushio2525/tako",
       "issues": [
         "#2954",
         "#1282",
-        "#2433",
         "#728",
+        "#2433",
         "#2941",
         "#525",
         "#1886",
@@ -1353,7 +1355,8 @@
         "#591",
         "#775",
         "#677",
-        "#777"
+        "#777",
+        "#697"
       ],
       "context": "Windows psmux_smoke official_llxprt launch intermittently times out in new-session -d"
     },
@@ -1373,14 +1376,14 @@
     {
       "repo": "anthropics/claude-code",
       "issues": [
+        "#117312",
         "#116540",
         "#104688",
-        "#110939",
         "#110673",
         "#24384",
         "#80569"
       ],
-      "context": "[BUG] Psmux on Windows stopped working (\"tmux not POSIX\")"
+      "context": "[BUG] [Regression] 2.1.346 turns off tmux teammate panes under psmux (Windows) via new POSIX default-shell check; works through 2.1.341"
     },
     {
       "repo": "libtmux/libtmux-cxx",
@@ -1416,8 +1419,8 @@
       "repo": "openai/codex",
       "issues": [
         "#46412",
-        "#68013",
-        "#43082"
+        "#43082",
+        "#68013"
       ],
       "context": "Scrolling up or down in psmux interrupts the active Codex CLI turn and displays raw ANSI codes"
     },
@@ -1458,6 +1461,10 @@
       "detail": ".psmux.ps1"
     },
     {
+      "repo": "mejares-jamesmichael/windows-dotfiles",
+      "detail": ".psmux.conf"
+    },
+    {
       "repo": "kayhaowu/claude-code-toolkit",
       "detail": "psmux.conf"
     },
@@ -1475,10 +1482,6 @@
     },
     {
       "repo": "vcfvct/dotfile",
-      "detail": ".psmux.conf"
-    },
-    {
-      "repo": "mejares-jamesmichael/windows-dotfiles",
       "detail": ".psmux.conf"
     },
     {
@@ -1562,7 +1565,7 @@
       "lat": 35.9,
       "lng": 104.2,
       "label": "China",
-      "detail": "84 developers · Ke, erasin.wang, Home",
+      "detail": "85 developers · Ke, erasin.wang, Home",
       "size": "lg",
       "country": "China",
       "continent": "Asia"
@@ -1590,7 +1593,7 @@
       "lat": 31.2,
       "lng": 121.5,
       "label": "Shanghai",
-      "detail": "38 developers · Microsoft, Tongji University, 中国科学院数字生命研究所",
+      "detail": "37 developers · Microsoft, Tongji University, 中国科学院数字生命研究所",
       "size": "lg",
       "country": "China",
       "continent": "Asia",
@@ -1624,6 +1627,15 @@
       "continent": "North America"
     },
     {
+      "lat": 25.0,
+      "lng": 121.6,
+      "label": "Taipei",
+      "detail": "33 developers · https://www.cycraft.com/, Taiwan Semiconductor Manufacturing Company, 國興資訊股份有限公司",
+      "size": "lg",
+      "country": "Taiwan",
+      "continent": "Asia"
+    },
+    {
       "lat": -14.2,
       "lng": -51.9,
       "label": "Brazil",
@@ -1631,15 +1643,6 @@
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
-    },
-    {
-      "lat": 25.0,
-      "lng": 121.6,
-      "label": "Taipei",
-      "detail": "31 developers · https://www.cycraft.com/, Taiwan Semiconductor Manufacturing Company, 國興資訊股份有限公司",
-      "size": "lg",
-      "country": "Taiwan",
-      "continent": "Asia"
     },
     {
       "lat": 22.5,
@@ -2001,5 +2004,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-15T00:54:31Z"
+  "lastUpdated": "2026-12-17T12:37:11Z"
 }
