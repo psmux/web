@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-17 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-21 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -587,7 +587,8 @@ psmux brings the tmux feature set to Windows natively: sessions that outlive the
 - **Styled underscores** : double, curly (undercurl), dotted and dashed underlines from `ESC[4:2m` through `ESC[4:5m`, plus the SGR 58 underline colour, are parsed and passed on to the outer terminal
 - **Status bar** : fully customizable left/right content with format variables
 - **Window tab styling** : separate styles for active, inactive, activity, bell, and last-used tabs
-- **Pane border line styles** : `set -g pane-border-lines double` picks the glyph set (`single`, `double`, `heavy`, `simple`, `number`, `spaces`, `none`), and a post-pass upgrades straight runs to proper junction glyphs where borders meet. See [configuration.md](configuration.md)
+- **Pane border line styles** : `set -g pane-border-lines double` picks the glyph set (`single`, `rounded`, `double`, `heavy`, `simple`, `number`, `spaces`, `none`), and a post-pass upgrades straight runs to proper junction glyphs where borders meet. See [configuration.md](configuration.md)
+- **Separate pane borders** : `set -g pane-border-type separate` draws a box around every pane instead of one line between neighbours, as in tmux 3.9. See [configuration.md](configuration.md#pane-border-type)
 - Compatible with existing tmux theme configs
 
 ## Copy Mode (Vim Keybindings)
@@ -2422,7 +2423,7 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `program-status` | Bool | `off` | psmux extension. Accept OSC 7501 program status reports and answer its capability query. Off, OSC 7501 is ignored and the query draws no reply. See [program-status.md](program-status.md) |
 | `alternate-screen` | Bool | `on` | Honour the DEC 47 / 1049 alternate screen. Set `off` so full screen program output lands in the scrollback instead of being discarded on exit. See [Alternate Screen](#alternate-screen) |
 | `mode-keys` | Str | `emacs` | `vi` or `emacs` |
-| `status-keys` | Str | | Editing style at the command prompt and the prompts of `customize-mode`. Only the literal `vi` is checked; any other value (including unset) keeps emacs style editing |
+| `status-keys` | Str | | Editing style at the command prompt, the prompts of `customize-mode` and the search prompt of the choosers. Only the literal `vi` is checked; any other value (including unset) keeps emacs style editing |
 | `copy-mode-line-numbers` | Str | `off` | Line number gutter in copy mode: `off`, `default`, `absolute`, `relative`, `hybrid`. See [Copy Mode Line Numbers](#copy-mode-line-numbers) |
 | `wrap-search` | Bool | `on` | Wrap copy-mode searches around the ends of the scrollback. Set `off` to stop at the first or last match |
 | `renumber-windows` | Bool | `off` | Auto-renumber windows on close |
@@ -2456,7 +2457,7 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `extended-keys` | Choice | `off` | Whether a pane may ask for extended keys, as in tmux (`off`/`on`/`always`). Extended keys from the terminal are always decoded. With `on`, a program that writes `CSI > 4 ; 1 m` or `CSI > 4 ; 2 m` (Neovim does) gets modified keys such as `C-Space` in the extended form; `always` puts every pane in mode 1. `#{pane_key_mode}` shows `VT10x`, `Ext 1` or `Ext 2`. A pane that reads console records keeps win32 input mode records |
 | `extended-keys-format` | Choice | `xterm` | The format of extended keys written to a pane: `xterm` is `CSI 27;m;k~`, `csi-u` is `CSI k;mu` |
 | `allow-rename` | Bool | `off` | Allow programs to rename the window: the pane's title (OSC 0/2, what `SetConsoleTitle` sends) becomes the window name |
-| `allow-set-title` | Bool | `off` | Allow programs to set pane title via OSC 0/2 escape sequences (see [pane-titles.md](pane-titles.md)) |
+| `allow-set-title` | Bool | `off` | Allow programs to set pane title via OSC 0/2 and APC escape sequences (see [pane-titles.md](pane-titles.md)) |
 | `allow-predictions` | Bool | `off` | Preserve PSReadLine prediction settings (see below) |
 | `default-terminal` | Str | | Terminal type string (sets `TERM` env var in panes) |
 | `update-environment` | Str | *(tmux 3.8 defaults)* | Array of glob patterns, split on space and `,` or one element with `update-environment[N]`; at new-session and on every attach each matching variable of the client's environment is copied into the session environment, and a pattern nothing matches is recorded as a `-NAME` removal (tmux environ_update; see [Updating the environment on attach](#updating-the-environment-on-attach)) |
@@ -2491,7 +2492,8 @@ As in tmux, a name that is neither in this table, nor in tmux's own options tabl
 | `pane-active-border-style` | Str | `fg=green` | Active border style |
 | `pane-border-hover-style` | Str | `fg=yellow` | Border style while the mouse hovers a draggable pane border |
 | `pane-border-indicators` | Str | `colour` | How the active pane is marked on its borders: `off` (no cue), `colour`, `arrows`, `both`. See [Pane Border Indicators](#pane-border-indicators) |
-| `pane-border-lines` | Str | `single` | Border glyph set: `single`, `double`, `heavy`, `simple`, `number`, `spaces`, `none`. See [Pane Border Lines](#pane-border-lines) |
+| `pane-border-lines` | Str | `single` | Border glyph set: `single`, `rounded`, `double`, `heavy`, `simple`, `number`, `spaces`, `none`. See [Pane Border Lines](#pane-border-lines) |
+| `pane-border-type` | Str | `joined` | `joined` (one line between neighbours), `separate` (a box around every pane), `separate-active` (the same layout, only the active pane boxed). Server wide in psmux. See [Pane Border Type](#pane-border-type) |
 | `pane-border-format` | Str | | Pane border format string (e.g. `#{pane_index}: #{pane_title}`) |
 | `pane-border-status` | Str | | Pane border status position (`top`/`bottom`/`off`) |
 | `copy-mode-line-number-style` | Str | `fg=brightblack` | Style of the copy-mode line number gutter |
@@ -2587,7 +2589,29 @@ set -g pane-border-lines spaces
 set -g pane-border-lines none
 ```
 
-`number` is accepted for tmux compatibility and renders the same as `single`. Any unrecognised value also falls back to `single`.
+`number` is accepted for tmux compatibility and renders the same as `single`. Any unrecognised value also falls back to `single`. `rounded` is `single` with round corners, which only show on boxes drawn by `pane-border-type separate`.
+
+### Pane Border Type
+
+`pane-border-type separate` gives every pane its own box instead of one line shared with its neighbour, as in tmux 3.9:
+
+```tmux
+set -g pane-border-type separate
+set -g pane-border-lines rounded
+```
+
+```text
+╭────────────────────────────╮╭────────────────────────────╮
+│~ >                         ││~ >                         │
+│                            │╰────────────────────────────╯
+│                            │╭────────────────────────────╮
+│                            ││~ >                         │
+╰────────────────────────────╯╰────────────────────────────╯
+```
+
+Each box is drawn in the active border style when its pane is the active one, and in `pane-border-style` otherwise. Pane contents sit inside the box, so `#{pane_left}`, `#{pane_width}` and the other geometry formats report the content, like tmux; a `pane-border-status` label is written on the box's top or bottom edge and takes no row. A zoomed pane keeps its box. `separate-active` keeps the same layout but draws only the active pane's box.
+
+Unlike tmux, where it is a window option, psmux applies `pane-border-type` to every window of the server. Changing it resizes the panes at once.
 
 ### Pane Border Indicators
 
@@ -2711,6 +2735,14 @@ nothing more to send for it. Without a shape there is no such code, and the
 blink goes out as DEC private mode 12 instead, which asks for the blink alone.
 Either way it is sent only because you asked: leave both options out and
 nothing is sent at all.
+
+A program in the active pane can turn the blink on and off itself with
+`CSI ? 12 h` and `CSI ? 12 l`, and that blink wins over both options, as in
+tmux: with a shape, from the program or from `cursor-style`, psmux sends that
+shape's blinking or steady code, and with none it sends mode 12. A program
+that never uses mode 12 leaves the blink to the options. DECSCUSR 0 hands it
+back to them. A full reset (RIS) does too, except that a shape the program
+set stays, steady.
 
 That last form is the one terminals differ on. Windows Terminal acts on mode
 12; WezTerm 20240203 records it, and reports it back when asked, but goes on
@@ -2976,6 +3008,13 @@ The group can also be named when the server is spawned:
 
 ```powershell
 psmux server -g work
+```
+
+`new-session -t` makes the new session join a group, decided as tmux decides it (cmd-new-session.c): when the target session is in a group, the new session joins that group; when it is in none, the group is named after the target and the target joins it too; when no session has that name, the new session joins the group of that name. The sessions of a group do not share windows as tmux's grouped sessions do.
+
+```powershell
+psmux new-session -d -s a
+psmux new-session -d -s b -t a   # a and b are both in the group "a"
 ```
 
 Grouped state is readable from any format string:
@@ -4189,7 +4228,7 @@ so muscle memory carries over.
 | `Enter` | Switch to the selected entry (or to the jump buffer index if non-empty). A window or pane of another session switches to that session on that window or pane |
 | `f` | Enter session-name filter mode (choose-session only) |
 | `p` | Toggle live preview |
-| `/`, `?` or `C-s` | Search: type at the `(search) ` prompt and press `Enter` to move to the next row it matches (choose-tree: a session or window name, or the command running in a pane; choose-session: a session name; choose-buffer: a buffer name or its content). All lower case ignores case. `Esc` closes the prompt |
+| `/`, `?` or `C-s` | Search: type at the `(search) ` prompt and press `Enter` to move to the next row it matches (choose-tree: a session or window name, or the command running in a pane; choose-session: a session name; choose-buffer: a buffer name or its content). All lower case ignores case. The prompt has the editing keys of the command prompt, with `status-keys vi` too. `Esc`, `C-c` or `C-g` closes it |
 | `n` / `N` | Repeat the last search forward / backward, wrapping around the list |
 | `x` | Kill the highlighted entry (session in choose-session, window in choose-tree), with confirmation |
 | `Esc` | Answer a pending kill question with no; otherwise clear an active session filter; otherwise close the chooser |
@@ -4496,6 +4535,37 @@ bind-key -T copy-mode-vi r send-keys -X refresh-toggle
 | `%` | Jump to matching bracket (`()`, `[]`, `{}`, `<>`) |
 | `{` | Jump to previous paragraph (blank line) |
 | `}` | Jump to next paragraph (blank line) |
+
+### Shell Prompts
+
+| Key | Action |
+|-----|--------|
+| `Ctrl+Alt+Up` / `Ctrl+Alt+Down` | Previous / next shell prompt, **`mode-keys emacs` only** |
+
+These are tmux's `previous-prompt` and `next-prompt`. They need the shell to mark its prompts with
+OSC 133, as in tmux: `ESC ] 133 ; A ESC \` where a prompt starts, and `ESC ] 133 ; C ESC \` where a
+command's output starts, which is what `send-keys -X next-prompt -o` and `previous-prompt -o` look
+for. Without the marks they do nothing. A prompt on the screen is reached without scrolling; one in
+the history is brought to the top row. PowerShell's own prompt sends no marks. oh-my-posh does with
+`shell_integration` turned on, or add the `A` mark to your own `prompt` function:
+
+```powershell
+function prompt {
+    $e = [char]27
+    "$e]133;A$e\PS $($executionContext.SessionState.Path.CurrentLocation)> "
+}
+```
+
+On Windows 10 the inbox console host can hand a mark to psmux ahead of the text before it, so run
+the panes on OpenConsole (`PSMUX_CONPTY_DIR`) there; see
+[Prompt Marks](compatibility.md#prompt-marks-osc-133).
+
+tmux binds no key for these in `copy-mode-vi`. To use them with `mode-keys vi`:
+
+```tmux
+bind-key -T copy-mode-vi C-M-Up send-keys -X previous-prompt
+bind-key -T copy-mode-vi C-M-Down send-keys -X next-prompt
+```
 
 ### Selection
 
@@ -5193,12 +5263,15 @@ Programs running inside a pane can change its title by sending **OSC (Operating 
 |----------|------|--------|
 | `ESC ] 0 ; <title> BEL` | OSC 0 | Sets both the window icon name and the pane title |
 | `ESC ] 2 ; <title> BEL` | OSC 2 | Sets the pane title |
+| `ESC _ <title> ESC \` | APC | Sets the pane title, as OSC 2 does |
 | `ESC [ 22 ; 0 t` | XTPUSHTITLE | Saves the title (`22 ; 2 t` too) |
 | `ESC [ 23 ; 0 t` | XTPOPTITLE | Restores the title saved last (`23 ; 2 t` too) |
 
 When psmux receives one of these from a child process, it updates `pane_title` so that format variables, status bar, and border labels all reflect the new value.
 
 As in tmux, the title is everything after the first `;`, so `ESC ] 2 ; a;b BEL` sets `a;b`. Up to ten titles are saved, and the oldest goes when an eleventh is saved. Restoring a title saved before any was set gives the pane its first title, the host name, back. RIS and `send-keys -R` keep the title and the saved ones. The inbox console host passes these two sequences on at once but holds a title for its next screen update, so a save, a title and a restore written in one go reach psmux in another order. Written apart, as a program saves at its start and restores at its end, they work on both console hosts.
+
+An APC string is taken as a title the way tmux takes it. It ends at `ESC \`, or at any other ESC, CAN or SUB, but not at BEL: control characters inside it are dropped. One that starts with `G` is a kitty graphics command and is not a title, as in tmux builds that draw kitty images. An APC a program wraps in a `ESC P tmux;` passthrough is for the outer terminal and is not taken either. The inbox console host never hands psmux an APC string: the Windows 11 one drops it, and the Windows 10 one (build 19045) prints what is inside as text. So an APC sets the title only through OpenConsole (`PSMUX_CONPTY_DIR`).
 
 Two more OSC sequences are understood, and they never touch the title. They tell psmux where the shell is:
 
@@ -5235,7 +5308,7 @@ This is not a bug. It is the expected behavior: PowerShell tells the terminal "m
 
 ### `allow-set-title` (default: `off`)
 
-Controls whether programs can update the pane title via OSC 0/2 sequences. When `off` (the default), OSC title sequences are ignored and `pane_title` stays at the hostname or whatever was set via `select-pane -T`. Set to `on` if you want programs to dynamically update the pane title.
+Controls whether programs can update the pane title via OSC 0/2 and APC sequences. When `off` (the default), these sequences are ignored and `pane_title` stays at the hostname or whatever was set via `select-pane -T`. Set to `on` if you want programs to dynamically update the pane title.
 
 ```tmux
 # Allow programs to change pane titles via OSC sequences
@@ -5656,6 +5729,12 @@ An OSC 8 hyperlink is not a graphic rendition, so SGR 0 (`ESC [ 0 m`, `ESC [ m`,
 
 One form follows the console hosts rather than tmux 3.8: tmux ends the link at an `ESC [ m` with no parameter, which psmux keeps as it keeps `ESC [ 0 m`.
 
+### Prompt Marks (OSC 133)
+
+A shell can mark where its prompt starts (`ESC ] 133 ; A`) and where a command's output starts (`ESC ] 133 ; C`). As in tmux, the mark goes on the line the cursor is on and stays with that line into the history, and copy mode's `next-prompt` and `previous-prompt` (with `-o` for the output) move between the marked lines. `ESC ] 133 ; N` and `ESC ] 133 ; P` mark a prompt too, except `P` with `k=s`, a continuation prompt. Erasing the line (`ESC [ 2 K`, or `ESC [ K` from its first column) keeps the mark, as tmux does for a shell that redraws its prompt; a line cleared whole by `ESC [ J`, `ESC [ 1 J` or `ESC [ 2 J` loses it, unless `scroll-on-clear` moves the screen into the history first. OpenConsole and the inbox console host of Windows 11 pass the marks on in order with the text.
+
+On Windows 10 (build 19045) the inbox console host passes a mark on at once, but the text written before it only when it next draws, so a mark written in the same write as that text reaches psmux ahead of it and goes on the line the cursor was on before that text: a shell that prints a command's output and its next prompt in one write gets the prompt mark on the first line of that output. Through OpenConsole (`PSMUX_CONPTY_DIR`) the marks arrive in order.
+
 ### Window-scoped Options
 
 Every window carries its own option table, so a window-scoped write reaches one window and nothing else (#648, from the #647 WIN-01 report):
@@ -5790,6 +5869,21 @@ Three differences:
 
 A program's colour is read as for the cursor colour, so X11 names are ignored.
 
+### Light or Dark (CSI ? 996 n and mode 2031)
+
+`ESC [ ? 996 n` asks whether the pane is dark or light, and the answer is `ESC [ ? 997 ; 1 n` for dark or `ESC [ ? 997 ; 2 n` for light. A program that writes `ESC [ ? 2031 h` is sent the same report each time the pane turns from one to the other, until it writes `ESC [ ? 2031 l`. psmux decides as tmux's `window_pane_get_theme` does:
+
+1. The light or dark the outer terminal reported, when the client's terminal answers `ESC [ ? 996 n` itself. Windows Terminal, WezTerm and Alacritty do not, measured, so this step rarely applies on Windows.
+2. The pane's default background (see [Default Colours](#default-colours-osc-10-and-osc-11)): the window styles' and the program's `ESC ] 11`.
+3. The outer terminal's background, which the client reports.
+
+A background is light when its red, green and blue add up to more than 382, as tmux's `colour_totheme` reads it. A report goes out when `window-style` or `window-active-style` gives the pane a new background, when its program sets or resets its own with `ESC ] 11` or `ESC ] 111`, and when a client reports new colours for the outer terminal, each only if the answer changed since the program was last told. Turning the mode on tells nothing until then, and an answer to `ESC [ ? 996 n` counts as told, as in tmux.
+
+Two differences:
+
+- tmux has no answer when nothing is known about the outer terminal, as with no client attached, and then stays silent. psmux answers from the Campbell colours, so dark, as it answers `ESC ] 10 ; ?` and `ESC ] 11 ; ?` (issue #473).
+- With a `window-active-style` background, a pane that becomes active or stops being active is told. tmux marks a pane for this only for `select-pane -m`, `-M` and `-P` and for a new pane's `split-window -s`, so it does not tell, although its answer to `ESC [ ? 996 n` changes too.
+
 ### Git Revision in `psmux -V`
 
 `psmux -V` reports the commit the binary was built from. `git` is the preferred source, and when it is unavailable the build falls back, in order, to `.cargo_vcs_info.json` (present in every crates.io tarball), to the cargo git checkout directory name (`cargo install --git` checks a revision out into a directory named after its short hash), and finally to a `PSMUX_GIT_SHA` environment variable that release tooling can set (#647):
@@ -5880,7 +5974,7 @@ The reply differs from tmux's in one place. tmux writes `DCS 1 $ r SP q n SP q S
 | 12 (cursor blink) | the blink of the shape the program set with DECSCUSR, or of `CSI ? 12 h` and `l`; with neither, the blink of `cursor-style` (1 for the `blinking-` styles) |
 | 1004 (focus reporting) | whether the program turned it on (see below) |
 | 2026 (synchronized output) | 1 while an update is open, else 2. psmux reads it once for each read of the pane's output, so this one is answered as it stands at the end of the read |
-| 2031 (theme updates) | 0, where tmux answers 1 or 2, because psmux sends no theme change notification |
+| 2031 (theme updates) | 1 or 2 (see [Light or Dark](#light-or-dark-csi--996-n-and-mode-2031)) |
 | ANSI 4 (IRM) | 1 or 2 |
 
 The console host under a pane turns focus reporting on for itself, in the same output as the program's: beside its `CSI ? 9001 h` when the pane starts and after RIS, and with OpenConsole right after the program turns the mode off. psmux does not count a `CSI ? 1004 h` written there, so the answer is the program's. A program that writes `CSI ? 9001 h` itself right after its `CSI ? 1004 h`, with no other `CSI ? ...` between, is taken for the host.
@@ -9196,7 +9290,15 @@ and produces an empty feature list.
 | `#{mouse_all_flag}` | `1` if the pane enabled any event tracking, DECSET 1003 |
 | `#{mouse_utf8_flag}` | `1` if the pane enabled UTF-8 mouse reporting, DECSET 1005 |
 | `#{mouse_sgr_flag}` | `1` if the pane enabled SGR mouse reporting, DECSET 1006 |
+| `#{cursor_flag}` | `1` while the pane shows its cursor, DECTCEM (`ESC [ ? 25 h`) |
+| `#{insert_flag}` | `1` while the pane is in insert mode, IRM (`ESC [ 4 h`) |
+| `#{keypad_cursor_flag}` | `1` while the pane's cursor keys are in application mode, DECCKM (`ESC [ ? 1 h`) |
+| `#{keypad_flag}` | `1` while the pane's keypad is in application mode, DECKPAM (`ESC =`), `0` after DECKPNM (`ESC >`) |
+| `#{wrap_flag}` | `1` while the pane wraps at the right margin, DECAWM (`ESC [ ? 7 h`, the default), `0` after `ESC [ ? 7 l` |
+| `#{pane_private_modes}` | The DEC private modes that are on, comma separated, from 1, 6, 7, 9, 12, 25, 1000, 1002, 1003, 1004, 1005, 1006, 2004 and 2031, as in tmux 3.8, for example `7,25` at a fresh prompt. 12 counts only when the program turned the blink on with `ESC [ ? 12 h`. 9 is X10 mouse tracking, which tmux does not implement. tmux also lists 2026, which psmux does not |
 | `#{current_file}` | Config file being parsed, during config parsing and while a command read from it runs |
+
+The mode flags and `#{pane_private_modes}` show what reached the pane's own parser. The inbox console host (Windows 11 build 26300) keeps `ESC =`, `ESC [ ? 1 h`, `ESC [ 4 h`, `ESC [ ? 7 l`, `ESC [ ? 6 h` and DECSET 1002 and 1005 to itself, so with panes on it `#{keypad_flag}`, `#{keypad_cursor_flag}`, `#{insert_flag}`, `#{wrap_flag}` and `#{origin_flag}` stay at their defaults whatever the program writes. OpenConsole, with `PSMUX_CONPTY_DIR`, passes all of them on.
 
 ### Options as format variables
 
@@ -9260,13 +9362,10 @@ rather than live state. They exist for tmux format compatibility. Do not build l
 | `#{window_linked_sessions_list}` | empty |
 | `#{pane_dead_signal}` / `#{pane_dead_status}` / `#{pane_dead_time}` | `0` |
 | `#{pane_start_path}` | empty |
-| `#{cursor_flag}` | `0` |
 | `#{client_utf8}` | `1` |
 | `#{client_cell_width}` / `#{client_cell_height}` | a fixed value |
 | `#{client_written}` / `#{client_discarded}` | `0` |
 | `#{alternate_saved_x}` / `#{alternate_saved_y}` | `0` |
-| `#{insert_flag}` / `#{keypad_cursor_flag}` / `#{keypad_flag}` | `0` |
-| `#{wrap_flag}` | `1` |
 | `#{line}`, `#{command}`, `#{command_list_name}`, `#{command_list_alias}`, `#{command_list_usage}`, `#{config_files}` | empty |
 
 ### Format Modifiers
@@ -10082,6 +10181,8 @@ tmux), and `unbind-key -a -T copy-mode-vi` takes all of them.
 | `history-bottom` | Move to the live bottom of the scrollback |
 | `next-paragraph` | Move to the next blank line |
 | `previous-paragraph` | Move to the previous blank line |
+| `next-prompt [-o]` | Move to the next shell prompt, or with `-o` to the start of the next command's output (needs OSC 133 marks, see [Shell Prompts](keybindings.md#shell-prompts)) |
+| `previous-prompt [-o]` | Move to the previous shell prompt, or with `-o` to the start of the previous command's output |
 | `next-matching-bracket` | Jump to the matching bracket |
 
 ### Scrolling
@@ -11455,10 +11556,8 @@ three seconds**, because OpenConsole opens a pane by writing `ESC[1t ESC[c` towa
 parks the child inside its console connect until the DA1 reply arrives. psmux answering the
 queries removes both: prompt at 616 / 617 / 615 ms where it used to be 3777 / 3747 / 3799 ms.
 
-One deliberate difference from tmux: DECRQM for mode **2031** (theme update notifications)
-reports `0`, not recognised, rather than tmux's `1` or `2`, because psmux sends no theme change
-notification. Every mode psmux answers is answered as it stood at the query; the modes are
-listed in [compatibility.md](compatibility.md#mode-query-decrqm).
+Every mode psmux answers is answered as it stood at the query; the modes are listed in
+[compatibility.md](compatibility.md#mode-query-decrqm).
 
 The keystroke win is real and large. Set this when you want it, knowing you are also taking on a
 console host that Windows Update does not patch for you.
@@ -12700,11 +12799,10 @@ in a tool that keys on them. Do not build on these:
 
 `session_stack`, `window_bigger`, `window_offset_x`, `window_offset_y`, `window_stack_index`,
 `window_cell_width`, `window_cell_height`, `window_linked_sessions_list`, `pane_dead_signal`,
-`pane_dead_status`, `pane_dead_time`, `pane_start_path`, `cursor_flag`,
+`pane_dead_status`, `pane_dead_time`, `pane_start_path`,
 `client_utf8`, `client_cell_width`, `client_cell_height`,
-`client_written`, `client_discarded`, `alternate_saved_x`, `alternate_saved_y`,
-`insert_flag`, `keypad_cursor_flag`, `keypad_flag`, `wrap_flag`, `line`, `command`,
-`command_list_name`, `command_list_alias`, `command_list_usage`, `config_files`.
+`client_written`, `client_discarded`, `alternate_saved_x`, `alternate_saved_y`, `line`,
+`command`, `command_list_name`, `command_list_alias`, `command_list_usage`, `config_files`.
 
 To tell attached clients apart, use `list-clients -F '#{client_name} #{client_pid}
 #{client_readonly} #{client_flags}'` or `display-message -c <client> -p '...'`: those are live
@@ -14558,19 +14656,70 @@ Step 3, the next one, each item its own PR and still entirely behind the switch:
      mode's arms (copied into `dispatch`: a linked window is a new window
      marked `linked_from`). A link whose `-s` or `-t` names another session
      is still refused (`moves::cross_session_name`); item 7 stands.
-   * Still not done (step 3, #897 D): a held EMPTY server. `start-server`
-     only starts the shared server: the commands queued after it
-     (`start-server ; set -g exit-empty off`, `; source-file f ; new-session`)
-     are not run, the server exits when it has no session, and a command
-     that needs no session (`display-message -p '#{pid}'`, `show -g`,
-     `ls`, `kill-server`) finds no session to go to. The default mode
-     serves all of it through its `__warm__` standby. Two ways in: a hidden
-     standby session inside the shared server that the registry and the
-     CLI already treat as the namespace's held server, or a server command
-     route on the control listener with an AppState of its own. Tests:
-     test_issue734_start_server_query and test_issue1147 skip in shared
-     mode; ifshell_format, side_findings and followup_queue skip only the
-     empty server checks.
+   * A held EMPTY server was still missing here; item 9 adds it.
+9. Round 28 (r28-shared), a held EMPTY server (#897 D). tmux keeps a
+   server with no session while `exit-empty` is off and runs a client's
+   whole command list before server_loop looks at `exit-empty` (server.c,
+   client.c); measured with tmux 3.4: `start-server \; set -g exit-empty
+   off` then `display -p '#{pid}'`, `show -g`, `ls` (nothing, rc 0),
+   `list-keys` and `new-session` work, while `new-window`, `split-window`,
+   `list-windows`, `send-keys`, `kill-session`, `has-session`,
+   `capture-pane` and `list-panes` fail with `no current target`; killing
+   every session with exit-empty off leaves the server (same pid); `set -g
+   exit-empty on` on the empty server ends it.
+   Of the two ways in above, the first one: a hidden held session inside
+   the shared server (`server.rs`, `HELD_SID`), because the default CLI
+   already routes an untargeted command to a namespace's held standby
+   (`<ns>____warm__.port` plus `.held`, #734), so no line outside
+   `src/server/shared` changes. The held session is an `AppState` named
+   `__warm__` with no window, session id `usize::MAX` (it takes no id from
+   the data dir counter), its own listener and registry files.
+   * `start-server` (shared `cli.rs`): `hold` on the control listener makes
+     the held session when the server has none, and keeps it whatever
+     exit-empty says until `release` (or 60 s); the queued commands run one
+     per invocation with the same global flags, those before the list's
+     `new-session` addressed to the held session (`PSMUX_ROUTE_WARM`, as
+     the default mode does), and the list stops at its first error.
+   * The loop: a real session replaces the held one: `.held` goes at once,
+     and the held session ends once it has had no request for 2 s and the
+     real session has stood 2 s, so a line already sent to it (an if-shell
+     branch `new-session -d -P ... ; display -p CREATED`) runs to its end.
+     With no real session the held one stays while its `exit-empty` is off
+     (`.held` written), and the server ends 250 ms after it goes on with
+     no list holding it (the reply to that `set` and the CLI's
+     `session-info` barrier still go out); the last session ending with
+     exit-empty off makes a held session (the server's exit-empty is the
+     one that session had).
+   * On the held listener only `router::HELD_SERVES` runs (display, show,
+     set, environment, hooks, keys, ls, list-clients, kill-server,
+     new-session, source-file, if-shell, run-shell, wait-for, buffers,
+     show-messages, session-info, `list-windows -a`, `list-panes -a`); any
+     other command, also inside an alias or an if-shell branch, answers
+     `no current target`; a control client answers `no sessions`, and a
+     client that reads `OK` first (an attach, or a script's raw TCP one
+     shot) is served line by line, so the attach's lines are refused and a
+     served command runs. Its formats are sessionless (`#{session_name}`
+     empty), as the default mode's held standby; `#{socket_path}` is put in
+     before expansion (a windowless state resolves few server variables),
+     and the sessionless flag is cleared after every request.
+   * Not changed: the config's kept commands and plugins still run with the
+     first real session (the held session parses the config as a standby
+     does); a namespace that also has a per session standby (mixed modes)
+     cannot hold (`duplicate session`); a command after `new-session` in a
+     line sent to the held server runs there (sessionless), where tmux runs
+     it on the new session. The CLI's own reply handling (default path,
+     both modes) gives these differences on the empty server: `list-windows`
+     and `list-panes` print the `no current target` reply at rc 0,
+     `send-keys` reads no reply (rc 0), `kill-session` waits 5 s for the
+     session's files and fails with its own message.
+   Tests: `tests/test_issue798_shared_empty_server.ps1` (three namespaces
+   with three sessions each, both modes), `tests-rs/
+   test_issue798_shared_held_empty_server.rs`,
+   `tests-rs/test_issue798_shared_start_server_list.rs`;
+   test_issue734_start_server_query, test_issue1147 (part 5, the warm
+   claim, still needs the shared warm pool), test_issue734_ifshell_format
+   part A, test_issue734_side_findings and test_issue734_followup_queue
+   run in shared mode now without a holder session.
 
 ### link-window, the plan (round 24, not implemented)
 
