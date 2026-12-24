@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-21 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-24 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -4403,12 +4403,17 @@ psmux/tmux command here.
 | `Ctrl+K` | Kill to end of line |
 | `Ctrl+W` | Delete word backward |
 | `Up` / `Down` | Browse command history (older/newer) |
-| `Tab` | Command name completion |
+| `Tab` | Complete the word at the cursor, as tmux 3.8a does: the first word of the line from the command names and the `command-alias` names, any later word from those and the option and layout names. One match goes in with a space after it, several put in the start they share, and when that adds nothing they are shown underlined after the cursor until the next key |
 | `Enter` | Execute the command (saved to history) |
 | `Escape` | Cancel and close the prompt |
 
 The command prompt remembers your history across the session. Use Up/Down arrows to recall previous
 commands. Inspect it with `show-prompt-history` and wipe it with `clear-prompt-history`.
+
+The rename prompts (`Prefix + ,` and `Prefix + $`) are command prompts in tmux
+(`command-prompt -I'#W'`), so `Tab` completes there as well.
+`Prefix + '` and `Prefix + .` keep the `-T window-target` and `-T target` of tmux 3.7c and older,
+so `Tab` completes nothing at those two prompts. tmux 3.8a binds them without `-T`, and completes there.
 
 You can run any command from the prompt that you would run from the CLI. For example:
 
@@ -5023,7 +5028,7 @@ The pieces of psmux that a plugin relies on, and where each lives in the source:
 | `#{@name}` in a format | User options expand inside status line formats, so a plugin can publish a value with `set -g @cpu_display '42%'` and a theme can place it with `#{@cpu_display}`. | `src/format.rs` |
 | `#(command)` in the status line | Supported. In the status bar it is expanded asynchronously and refreshed every `status-interval` seconds (default 15, floor 1 second), so a slow command never stalls rendering. In one-shot contexts such as `display-message -p '#(hostname)'` it runs synchronously and returns real output. | `src/format.rs` (`run_shell_command`) |
 | `if-shell 'cmd' 'then' 'else'` and `if-shell -F '#{...}'` | The condition runs in the same resolved shell as `run-shell` (so it is PowerShell syntax on Windows: `if-shell 'Test-Path C:\tools' ...`). `-F` evaluates a format instead of a process. | `src/commands.rs` (`if-shell` arm) |
-| `set-hook -g <hook> '<command>'` | Global hooks fire from the server loop. The hooks that really fire are the table in [scripting.md](scripting.md#available-hook-events), which is the canonical list: `after-new-window`, `after-split-window`, `after-select-window`, `before-select-window`, `after-select-pane`, `after-select-layout`, `after-kill-pane`, `after-resize-pane`, `after-rename-window`, `after-rename-session`, `after-swap-pane`, `after-swap-window`, `after-rotate-window`, `after-break-pane`, `after-join-pane`, `after-respawn-pane`, `client-attached`, `client-detached`, `client-resized`, `client-session-changed`, `session-created`, `session-closed`, `pane-died`, `pane-exited`, `pane-focus-in`, `pane-focus-out`, `pane-mode-changed`, `pane-set-clipboard`, `window-linked`, `window-unlinked`, `window-closed`, `alert-activity`, `alert-silence`, `alert-bell`. `client-attached` and `session-created` fire once at server start so plugins that hook them initialise on the first attach; `session-created` fires ONLY then, so a plugin has to set it from a config file. `after-new-session`, `after-copy-mode`, `after-set-option`, `after-bind-key`, `after-unbind-key` and `after-source` are accepted by `set-hook` and never fire (issue #691). | `src/help.rs` (`hooks_lines`), `src/server/mod.rs` (the per request hook slot) |
+| `set-hook -g <hook> '<command>'` | Global hooks fire from the server loop. The hooks that really fire are the table in [scripting.md](scripting.md#available-hook-events), which is the canonical list: `after-new-window`, `after-split-window`, `after-select-window`, `before-select-window`, `after-select-pane`, `after-select-layout`, `after-kill-pane`, `after-resize-pane`, `after-rename-window`, `after-rename-session`, `after-swap-pane`, `after-swap-window`, `after-rotate-window`, `after-break-pane`, `after-join-pane`, `after-respawn-pane`, `client-attached`, `client-detached`, `client-resized`, `client-session-changed`, `session-created`, `session-closed`, `pane-died`, `pane-exited`, `pane-focus-in`, `pane-focus-out`, `pane-mode-changed`, `pane-set-clipboard`, `pane-shell-prompt`, `pane-command-started`, `pane-command-finished`, `window-linked`, `window-unlinked`, `window-closed`, `alert-activity`, `alert-silence`, `alert-bell`. `client-attached` and `session-created` fire once at server start so plugins that hook them initialise on the first attach; `session-created` fires ONLY then, so a plugin has to set it from a config file. `after-new-session`, `after-copy-mode`, `after-set-option`, `after-bind-key`, `after-unbind-key` and `after-source` are accepted by `set-hook` and never fire (issue #691). | `src/help.rs` (`hooks_lines`), `src/server/mod.rs` (the per request hook slot) |
 | `display-message` | Plugins use `display-message` for toasts and `display-message -p` to read a format from a script; ppm uses `display-message -d <ms>` for its progress messages. | `src/commands.rs` |
 
 Two things in that table are worth repeating because they differ from tmux in a helpful way:
@@ -5732,6 +5737,8 @@ One form follows the console hosts rather than tmux 3.8: tmux ends the link at a
 ### Prompt Marks (OSC 133)
 
 A shell can mark where its prompt starts (`ESC ] 133 ; A`) and where a command's output starts (`ESC ] 133 ; C`). As in tmux, the mark goes on the line the cursor is on and stays with that line into the history, and copy mode's `next-prompt` and `previous-prompt` (with `-o` for the output) move between the marked lines. `ESC ] 133 ; N` and `ESC ] 133 ; P` mark a prompt too, except `P` with `k=s`, a continuation prompt. Erasing the line (`ESC [ 2 K`, or `ESC [ K` from its first column) keeps the mark, as tmux does for a shell that redraws its prompt; a line cleared whole by `ESC [ J`, `ESC [ 1 J` or `ESC [ 2 J` loses it, unless `scroll-on-clear` moves the screen into the history first. OpenConsole and the inbox console host of Windows 11 pass the marks on in order with the text.
+
+The marks also tell psmux about the shell's commands, as in tmux 3.8. `#{pane_last_prompt_time}` is when the last `A` or `N` came, `#{pane_command_start_time}` and `#{pane_command_end_time}` when the last `C` and `D` came, and `#{pane_command_running}` is `1` from a `C` to the next `D`. `#{pane_command_duration}` counts the seconds from the `C`, up to now while the command runs. `#{pane_command_status}` is the exit status in `ESC ] 133 ; D ; 3`: `0` when there is none, `255` for anything that is not a number from 0 to 255, and empty from a `C` to the next `D`. The times are seconds since the epoch, so `#{t:pane_command_start_time}` shows a date. These belong to the pane, so a full reset (RIS) keeps them. The hooks `pane-shell-prompt` (`A` and `N`), `pane-command-started` (`C`) and `pane-command-finished` (`D`) run with the pane the mark came from as their target, so a hook's `#{pane_id}` and `#{pane_command_status}` are that pane's even when it is not the active one. tmux also gives a hook's commands `#{hook_pane}` and the like, which psmux's hooks do not have. A pane runs at most 64 of these hooks for the marks that reach psmux before the server loop takes them, and the rest are dropped. `ESC ] 633`, which VS Code's shell integration sends, sets only `#{pane_current_command}`, as tmux reads only `133`.
 
 On Windows 10 (build 19045) the inbox console host passes a mark on at once, but the text written before it only when it next draws, so a mark written in the same write as that text reaches psmux ahead of it and goes on the line the cursor was on before that text: a shell that prints a command's output and its next prompt in one write gets the prompt mark on the first line of that output. Through OpenConsole (`PSMUX_CONPTY_DIR`) the marks arrive in order.
 
@@ -6719,7 +6726,7 @@ psmux show-options -w -A -t s:one    # remain-on-exit* off
 - Boolean: `-N` (numeric input only), `-W` (word input only)
 - Value: `-I` (initial value), `-p` (prompt list), `-T` (prompt type), `-t` (target)
 - Not accepted: `-1`, `-b`, `-e`, `-F`, `-i`, `-k`, `-l`
-- `-T` is parsed and its value consumed, but the prompt type itself is ignored: psmux has no target completion. `-t` is consumed and ignored the same way. The flags end at the first argument that is not a flag, so a template given unquoted (`command-prompt move-window -t %%`) keeps its own flags.
+- `-T` is the prompt type. `search` makes Up and Down walk the search history, and only a `command` prompt, which is every prompt without `-T`, completes with Tab, as in tmux 3.8a. `-t` is consumed and ignored. The flags end at the first argument that is not a flag, so a template given unquoted (`command-prompt move-window -t %%`) keeps its own flags.
 - One token may carry several flags, as tmux writes its own `/` binding: `-kpkey` is `-k` followed by `-p key`. A flag that takes no value falls through to the next letter in the token, and the first one that does takes whatever is left of it.
 - With no `-p`, the prompt is headed with the name of the command the template will run, in brackets: `command-prompt "move-window -t '%%'"` opens a prompt headed `(move-window)`.
 
@@ -9155,6 +9162,11 @@ not part of it. Capture again after any split you want to keep.
 | `#{pane_mode}` | Name of the current mode, empty when in none |
 | `#{pane_dead}` | `1` if the pane's process has exited and `remain-on-exit` kept it |
 | `#{pane_synchronized}` | `1` if `synchronize-panes` is on for this window |
+| `#{pane_last_prompt_time}` | When the pane's shell last started a prompt (`OSC 133 ; A` or `N`), empty if never. See [Prompt Marks](compatibility.md#prompt-marks-osc-133) |
+| `#{pane_command_running}` | `1` while a command the shell announced runs (`OSC 133 ; C` up to the next `D`), otherwise `0` |
+| `#{pane_command_start_time}` / `#{pane_command_end_time}` | When the current or last command started (`C`) and when the last one ended (`D`), empty if not yet. A new `C` empties the end time |
+| `#{pane_command_duration}` | Seconds the current command has run, or the last one ran, empty before the first `C` |
+| `#{pane_command_status}` | Exit status the last `OSC 133 ; D ; status` gave, empty while a command runs and before the first `D` |
 | `#{pane_marked}` | `1` if this pane is the marked pane |
 | `#{pane_marked_set}` | `1` if any pane is marked |
 | `#{pane_left}` / `#{pane_top}` / `#{pane_right}` / `#{pane_bottom}` | Pane edges in client cell coordinates |
@@ -9655,6 +9667,9 @@ fire; a name that is no hook at all is refused.
 | `pane-focus-out` | Focus leaves a pane, under the same `focus-events` condition |
 | `pane-mode-changed` | A pane enters or leaves copy mode, clock mode or a chooser |
 | `pane-set-clipboard` | A pane writes the clipboard through OSC 52 |
+| `pane-shell-prompt` | A pane's shell starts a prompt (`OSC 133 ; A` or `N`). Runs with that pane as the target, so `#{pane_id}` is its id |
+| `pane-command-started` | A pane's shell starts a command (`OSC 133 ; C`), with that pane as the target |
+| `pane-command-finished` | A pane's shell ends a command (`OSC 133 ; D`), with that pane as the target, so `#{pane_command_status}` is the command's exit status |
 | `window-linked` | A window joins the session's window list: `new-window`, `break-pane` or `link-window` |
 | `window-unlinked` | A window leaves it: `kill-window` or `unlink-window` |
 | `window-closed` | A window goes away |
@@ -9924,6 +9939,15 @@ namespace (no `-L`) cannot have `__` in its name: `new-session` and `rename-sess
 with `invalid session: NAME`. A session named `a__b` would otherwise share its files with
 session `b` of `-L a`. Under `-L` any name works, including one that starts with the namespace
 itself (`psmux -L work new-session -s work__x`, then `-t work__x`).
+
+A namespace name with `__` in it or with `_` at its end is written differently on disk, so that
+the first `__` of a file name always ends the namespace: a `_` that is followed by another `_`
+or ends the name becomes `~u` (and a `~` before `u` or `t` becomes `~t`). Session `b` of
+`-L my__ns` is `my~u_ns__b.*`, and of `-L work_` it is `work~u__b.*`. Use the name as you chose
+it with `-L`; the written form matters only to a script that reads the files, or that sets
+`PSMUX_SESSION_NAME`. Every other name is stored as it is. A server that an older psmux started
+under such a name keeps its old files: end it before you upgrade, or with `psmux kill-server -a`
+afterwards, which ends the servers of every namespace.
 
 ## Key Binding Management
 
