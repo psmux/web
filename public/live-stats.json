@@ -1,19 +1,19 @@
 {
-  "stars": 4024,
-  "forks": 280,
-  "contributors": 56,
+  "stars": 4034,
+  "forks": 286,
+  "contributors": 58,
   "topContributors": [
     {
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2726
+      "contributions": 2747
     },
     {
       "login": "tanaeakihiko",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61773469?v=4",
       "url": "https://github.com/tanaeakihiko",
-      "contributions": 297
+      "contributions": 302
     },
     {
       "login": "computersrmyfriends",
@@ -52,15 +52,15 @@
       "contributions": 15
     },
     {
-      "login": "krhougs",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/1382065?v=4",
-      "url": "https://github.com/krhougs",
-      "contributions": 13
-    },
-    {
       "login": "tscodeplus",
       "avatarUrl": "https://avatars.githubusercontent.com/u/216669548?v=4",
       "url": "https://github.com/tscodeplus",
+      "contributions": 13
+    },
+    {
+      "login": "krhougs",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1382065?v=4",
+      "url": "https://github.com/krhougs",
       "contributions": 13
     },
     {
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 40,
-  "companiesRepresented": 662,
+  "issues": 43,
+  "companiesRepresented": 666,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -889,50 +889,50 @@
     },
     {
       "month": "2026-03",
-      "total": 826
+      "total": 825
     },
     {
       "month": "2026-04",
-      "total": 1570
+      "total": 1568
     },
     {
       "month": "2026-05",
-      "total": 2258
+      "total": 2255
     },
     {
       "month": "2026-06",
-      "total": 2697
+      "total": 2694
     },
     {
       "month": "2026-07",
-      "total": 3074
+      "total": 3071
     },
     {
       "month": "2026-08",
-      "total": 3354
+      "total": 3351
     },
     {
       "month": "2026-09",
-      "total": 3548
+      "total": 3544
     },
     {
       "month": "2026-10",
-      "total": 3759
+      "total": 3755
     },
     {
       "month": "2026-11",
-      "total": 3908
+      "total": 3904
     },
     {
       "month": "2026-12",
-      "total": 4024
+      "total": 4034
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9907,
+      "followers": 9917,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -940,7 +940,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6299,
+      "followers": 6308,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -948,7 +948,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4859,
+      "followers": 4864,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -956,7 +956,7 @@
     {
       "login": "pcaversaccio",
       "name": "sudo rm -rf --no-preserve-root /",
-      "followers": 2201,
+      "followers": 2206,
       "title": "𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝐰𝐡𝐚𝐭'𝐬 𝐧𝐞𝐱𝐭.",
       "company": "",
       "highlight": false
@@ -964,7 +964,7 @@
     {
       "login": "dsherret",
       "name": "David Sherret",
-      "followers": 2135,
+      "followers": 2136,
       "title": "Prev @denoland",
       "company": "",
       "highlight": false
@@ -972,7 +972,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1914,
+      "followers": 1916,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -980,7 +980,7 @@
     {
       "login": "mehdihadeli",
       "name": "Mehdi Hadeli",
-      "followers": 1594,
+      "followers": 1597,
       "title": "Software Architect | OSS Contributor | AI Engineer | Microsoft MVP 💙",
       "company": "",
       "highlight": false
@@ -988,7 +988,7 @@
     {
       "login": "tarikguney",
       "name": "Tarik Guney",
-      "followers": 1428,
+      "followers": 1426,
       "title": "Principal Engineering Manager at @microsoft",
       "company": "microsoft",
       "highlight": false
@@ -1004,7 +1004,7 @@
     {
       "login": "tkersey",
       "name": "Tim Kersey",
-      "followers": 1019,
+      "followers": 1025,
       "title": "If you'd have asked me when I was 3 what I wanted to be when I grew up I would have said a bologna sandwich",
       "company": "thisisartium",
       "highlight": false
@@ -1020,7 +1020,7 @@
     {
       "login": "shunkakinoki",
       "name": "Shun Kakinoki",
-      "followers": 889,
+      "followers": 891,
       "title": "OBLITERATE THE GALAXY",
       "company": "",
       "highlight": false
@@ -1028,7 +1028,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 850,
+      "followers": 849,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1036,7 +1036,7 @@
     {
       "login": "lovejiuwu",
       "name": "久雾",
-      "followers": 765,
+      "followers": 768,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1060,7 +1060,7 @@
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 746,
+      "followers": 748,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1068,7 +1068,7 @@
     {
       "login": "prabirshrestha",
       "name": "Prabir Shrestha",
-      "followers": 734,
+      "followers": 733,
       "title": "GitHub Developer",
       "company": "Microsoft",
       "highlight": false
@@ -1079,7 +1079,7 @@
     {
       "name": "termote",
       "author": "lamngockhuong",
-      "stars": 85,
+      "stars": 86,
       "description": "Self-hosted PWA to control Claude Code, Codex, GitHub Copilot or any terminal from your phone or desktop. Single Go binary streaming tmux/psmux/Herdr sessions to xterm.js, native or in a container.",
       "category": "claude-code"
     },
@@ -1293,15 +1293,17 @@
       "issues": [
         "#17224",
         "#16387",
+        "#17654",
         "#15138",
         "#15309",
         "#14053",
         "#4102",
+        "#17558",
         "#4564",
-        "#13050",
         "#10946",
-        "#10945",
+        "#13050",
         "#2830",
+        "#10945",
         "#11559",
         "#2619",
         "#16256",
@@ -1314,10 +1316,8 @@
         "#10836",
         "#10833",
         "#6266",
-        "#17168",
         "#8490",
-        "#5898",
-        "#4417"
+        "#5898"
       ],
       "context": "agent-bridge: report orphaned PSMux CLI heads after Windows hibernate-resume"
     },
@@ -1329,17 +1329,16 @@
         "#728",
         "#2433",
         "#525",
-        "#2941",
         "#1886",
-        "#842",
-        "#1594",
+        "#2941",
         "#519",
+        "#842",
         "#937",
+        "#1594",
         "#647",
         "#628",
         "#730",
-        "#1538",
-        "#467"
+        "#1538"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
     },
@@ -1347,18 +1346,33 @@
       "repo": "vybestack/llxprt-jefe",
       "issues": [
         "#792",
-        "#791",
         "#253",
+        "#791",
         "#638",
         "#592",
         "#546",
         "#539",
         "#591",
-        "#775",
         "#677",
-        "#777"
+        "#775"
       ],
       "context": "Windows psmux_smoke official_llxprt launch intermittently times out in new-session -d"
+    },
+    {
+      "repo": "mvschwarz/openrig",
+      "issues": [
+        "#5632",
+        "#5572",
+        "#5574",
+        "#5570",
+        "#5630",
+        "#88",
+        "#5628",
+        "#5578",
+        "#5603",
+        "#5576"
+      ],
+      "context": "Windows: `rig seat set-runtime` can't switch a seat that runs on psmux"
     },
     {
       "repo": "the9ball/.dotfiles",
@@ -1391,8 +1405,7 @@
         "#216",
         "#80",
         "#177",
-        "#203",
-        "#167"
+        "#203"
       ],
       "context": "Add psmux to CI"
     },
@@ -1407,22 +1420,24 @@
       "context": "Native Windows and WSL2"
     },
     {
-      "repo": "receptron/mulmoterminal",
-      "issues": [
-        "#4187",
-        "#4176",
-        "#4175"
-      ],
-      "context": "bug(windows): after the machine sleeps, a cell stays at \"psmux: can't find session\" because has-session still passes for a psmux server that no longer answers"
-    },
-    {
       "repo": "lamngockhuong/termote",
       "issues": [
         "#771",
         "#237",
+        "#1559",
         "#252"
       ],
       "context": "Zellij backend natively on Windows"
+    },
+    {
+      "repo": "receptron/mulmoterminal",
+      "issues": [
+        "#4329",
+        "#4176",
+        "#4175",
+        "#4187"
+      ],
+      "context": "bug(windows): new sessions fail with \"sessions should be nested with care\" when the server is started inside a psmux pane"
     },
     {
       "repo": "TonyZub/NavMesh2D",
@@ -1441,15 +1456,6 @@
         "#62"
       ],
       "context": "Tackle: VS Code Extension for Task-Scoped Workspace Management"
-    },
-    {
-      "repo": "ARCJ137442/anymate-cc",
-      "issues": [
-        "#13",
-        "#23",
-        "#19"
-      ],
-      "context": "feat: cross-platform split-window support beyond tmux"
     }
   ],
   "dotfilesRepos": [
@@ -1542,12 +1548,12 @@
       "detail": "psmux.conf"
     },
     {
-      "repo": "7df-lab/devo",
-      "detail": "AGENTS.md"
-    },
-    {
       "repo": "jamierpond/.config",
       "detail": "psmux.conf"
+    },
+    {
+      "repo": "7df-lab/devo",
+      "detail": "AGENTS.md"
     }
   ],
   "dotfilesReferences": 24,
@@ -1613,7 +1619,7 @@
       "lat": 46.6,
       "lng": 2.2,
       "label": "France",
-      "detail": "34 developers · BatchLabs, SAGB0T, OrAnGeS",
+      "detail": "35 developers · BatchLabs, SAGB0T, OrAnGeS",
       "size": "lg",
       "country": "France",
       "continent": "Europe"
@@ -1646,6 +1652,16 @@
       "continent": "Asia"
     },
     {
+      "lat": 39.9,
+      "lng": 116.4,
+      "label": "Beijing",
+      "detail": "31 developers · Beijing Jiaotong University, weibo.com, DA Studio",
+      "size": "lg",
+      "country": "China",
+      "continent": "Asia",
+      "color": "#fbbf24"
+    },
+    {
       "lat": 22.5,
       "lng": 114.1,
       "label": "Shenzhen",
@@ -1653,16 +1669,6 @@
       "size": "lg",
       "country": "China",
       "continent": "Asia"
-    },
-    {
-      "lat": 39.9,
-      "lng": 116.4,
-      "label": "Beijing",
-      "detail": "29 developers · Beijing Jiaotong University, weibo.com, DA Studio",
-      "size": "lg",
-      "country": "China",
-      "continent": "Asia",
-      "color": "#fbbf24"
     },
     {
       "lat": -6.2,
@@ -1787,21 +1793,30 @@
       "color": "#60a5fa"
     },
     {
+      "lat": 50.1,
+      "lng": 14.4,
+      "label": "Prague",
+      "detail": "15 developers · Fine, Altap, Jaroslav Urbánek, TV NOVA",
+      "size": "lg",
+      "country": "Czechia",
+      "continent": "Europe"
+    },
+    {
+      "lat": 56.1,
+      "lng": -106.3,
+      "label": "Canada",
+      "detail": "15 developers · thinkertankApps, Electrovaya, SabioMobile",
+      "size": "lg",
+      "country": "Canada",
+      "continent": "North America"
+    },
+    {
       "lat": 41.0,
       "lng": 29.0,
       "label": "Istanbul",
       "detail": "15 developers · isikkaynak, GR Digital Products, Agito",
       "size": "lg",
       "country": "Turkey",
-      "continent": "Europe"
-    },
-    {
-      "lat": 50.1,
-      "lng": 14.4,
-      "label": "Prague",
-      "detail": "14 developers · Fine, Altap, Jaroslav Urbánek, TV NOVA",
-      "size": "lg",
-      "country": "Czechia",
       "continent": "Europe"
     },
     {
@@ -1831,15 +1846,6 @@
       "size": "lg",
       "country": "Vietnam",
       "continent": "Asia"
-    },
-    {
-      "lat": 56.1,
-      "lng": -106.3,
-      "label": "Canada",
-      "detail": "14 developers · thinkertankApps, Electrovaya, SabioMobile",
-      "size": "lg",
-      "country": "Canada",
-      "continent": "North America"
     },
     {
       "lat": 47.1,
@@ -1963,23 +1969,23 @@
       "continent": "Asia"
     },
     {
-      "lat": 53.3,
-      "lng": -6.3,
-      "label": "Ireland",
-      "detail": "8 developers · http://ibm.github.io/, Personal Account, Dev @Teicsoft",
-      "size": "md",
-      "country": "Ireland",
-      "continent": "Europe"
-    },
-    {
       "lat": 13.8,
       "lng": 100.5,
       "label": "Bangkok",
-      "detail": "8 developers · ALSSoftware, King Mongkut's University of Technology North Bangkok (KMUTNB)",
+      "detail": "9 developers · ALSSoftware, King Mongkut's University of Technology North Bangkok (KMUTNB)",
       "size": "md",
       "country": "Thailand",
       "continent": "Asia",
       "color": "#fbbf24"
+    },
+    {
+      "lat": 53.3,
+      "lng": -6.3,
+      "label": "Ireland",
+      "detail": "8 developers · http://ibm.github.io/, Personal Account, Nualogic",
+      "size": "md",
+      "country": "Ireland",
+      "continent": "Europe"
     },
     {
       "lat": 3.1,
@@ -2005,5 +2011,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-24T13:29:09Z"
+  "lastUpdated": "2026-12-28T15:51:16Z"
 }

@@ -1,6 +1,6 @@
 # psmux documentation
 
-Generated 2026-12-24 from https://github.com/psmux/psmux/tree/master/docs
+Generated 2026-12-28 from https://github.com/psmux/psmux/tree/master/docs
 
 <!-- tutorials/getting-started-windows -->
 # Getting Started with psmux: tmux on Windows in 10 Minutes
@@ -4226,18 +4226,23 @@ so muscle memory carries over.
 | `1`..`9`, `0` | choose-session: append digit to the jump buffer (Enter consumes it) |
 | `Backspace` | Edit the jump buffer |
 | `Enter` | Switch to the selected entry (or to the jump buffer index if non-empty). A window or pane of another session switches to that session on that window or pane |
-| `f` | Enter session-name filter mode (choose-session only) |
+| `f` | choose-session: open the `(filter) ` prompt on the filter there is. `Enter` sets it, `Esc`, `C-c` or `C-g` closes the prompt and keeps the filter it had |
+| `c` | choose-session: clear the filter |
 | `p` | Toggle live preview |
-| `/`, `?` or `C-s` | Search: type at the `(search) ` prompt and press `Enter` to move to the next row it matches (choose-tree: a session or window name, or the command running in a pane; choose-session: a session name; choose-buffer: a buffer name or its content). All lower case ignores case. The prompt has the editing keys of the command prompt, with `status-keys vi` too. `Esc`, `C-c` or `C-g` closes it |
+| `/`, `?` or `C-s` | Search: type at the `(search) ` prompt and press `Enter` to move to the next row it matches (choose-tree: a session or window name, or the command running in a pane; choose-session: a session name; choose-buffer: a buffer name or its content). All lower case ignores case. The prompt has the editing keys of the command prompt, with `status-keys vi` too, and `Up` / `Down` walk the search history. `Esc`, `C-c` or `C-g` closes it |
 | `n` / `N` | Repeat the last search forward / backward, wrapping around the list |
 | `x` | Kill the highlighted entry (session in choose-session, window in choose-tree), with confirmation |
 | `Esc` | Answer a pending kill question with no; otherwise clear an active session filter; otherwise close the chooser |
-| `q` / `C-g` | Close the chooser (`q` types into an active session filter instead) |
+| `q` / `C-g` | Close the chooser (at an open `(search) ` or `(filter) ` prompt, `q` is typed and `C-g` closes the prompt) |
 
-In the session picker, `f` starts filter mode, which matches session names
-case-insensitively as you type. `Backspace` edits the filter. `Esc` with filter
-text entered clears the filter and shows every session again; `Esc` with no
-filter text closes the picker.
+In the session picker, `f` opens a `(filter) ` prompt holding the filter there
+is, as tmux's tree mode does. It has the editing keys of the command prompt and
+`status-keys vi`, and `Up` / `Down` walk the search history. `Enter` sets the
+filter, which matches session names case-insensitively, and an empty one shows
+every session again. `Esc`, `C-c` or `C-g` closes the prompt and keeps the
+filter it had. `c` clears the filter, and so does `Esc` in the list; `Esc` with
+no filter closes the picker. A paste goes in at the cursor, and a line end in
+it is `Enter`.
 
 `x` puts up a `y/n` question before it kills, as `Prefix + x` and
 `Prefix + &` do, and as tmux's chooser does. Only `y` kills; every other key
@@ -4324,7 +4329,7 @@ In a prompt (the value, the search or the filter):
 
 | Key | Action |
 |-----|--------|
-| Any character, or a paste | Insert at the cursor (the first line of a paste) |
+| Any character, or a paste | Insert at the cursor. A line end in a paste is `Enter`, and the rest of the paste is dropped |
 | `Left` / `Ctrl+b`, `Right` / `Ctrl+f` | Move by a character |
 | `Alt+b` / `Ctrl+Left`, `Alt+f` / `Ctrl+Right` | Move by a word |
 | `Home` / `Ctrl+a`, `End` / `Ctrl+e` | Move to the start / the end |
@@ -4337,7 +4342,10 @@ In a prompt (the value, the search or the filter):
 | `Esc` / `Ctrl+c` / `Ctrl+g` | Close the prompt and change nothing |
 
 With `status-keys vi`, `Esc` enters the command mode the command prompt has, and `q` there closes the
-prompt.
+prompt. The prompt is the server's, and the same prompt as every other, so the client sends it each
+key as it is. In the search and the filter, `Up` / `Down` walk the search history, the one the copy
+mode search walks, as in tmux. The value prompt has no history: tmux's walks the command history,
+which psmux keeps in the client.
 
 A search in lower case ignores case, and wraps around at the end of the list. The filter ignores case.
 
@@ -4404,14 +4412,21 @@ psmux/tmux command here.
 | `Ctrl+W` | Delete word backward |
 | `Up` / `Down` | Browse command history (older/newer) |
 | `Tab` | Complete the word at the cursor, as tmux 3.8a does: the first word of the line from the command names and the `command-alias` names, any later word from those and the option and layout names. One match goes in with a space after it, several put in the start they share, and when that adds nothing they are shown underlined after the cursor until the next key |
-| `Enter` | Execute the command (saved to history) |
+| `Enter` | Execute the command. It goes into the history as typed, unless it is empty or repeats the newest entry, as in tmux |
 | `Escape` | Cancel and close the prompt |
 
 The command prompt remembers your history across the session. Use Up/Down arrows to recall previous
 commands. Inspect it with `show-prompt-history` and wipe it with `clear-prompt-history`.
 
+With `status-keys vi`, Escape enters vi command mode instead of closing the prompt, as in tmux.
+A paste goes in at the cursor. A line end in it is `Enter`: the line runs, and what follows goes to
+the next prompt of a `command-prompt -p a,b`, or else to the pane.
+
 The rename prompts (`Prefix + ,` and `Prefix + $`) are command prompts in tmux
-(`command-prompt -I'#W'`), so `Tab` completes there as well.
+(`command-prompt -I'#W'`), so they have the keys above: `Tab` completes, `Up`
+and `Down` walk the command history and `Enter` adds the name to it, and
+`status-keys vi` works. A paste goes in at the cursor; a line end in it is
+`Enter`, and what follows goes to the pane.
 `Prefix + '` and `Prefix + .` keep the `-T window-target` and `-T target` of tmux 3.7c and older,
 so `Tab` completes nothing at those two prompts. tmux 3.8a binds them without `-T`, and completes there.
 
@@ -4666,7 +4681,12 @@ Opened by `/`, `?`, `Ctrl+s` or `Ctrl+r`. While it is open the copy mode keys ar
 These are the keys of tmux's prompt editor that apply here. The cursor is drawn on the status line
 where it sits, and the prompt scrolls when the search term is longer than the line, so the cursor
 stays on screen. `Ctrl+b` and `Ctrl+f` also move the cursor, but `Ctrl+b` is the default prefix, which
-the client takes first. The goto line prompt takes the same editing keys.
+the client takes first. The goto line prompt, and a `command-prompt` a copy mode key opens, take the
+same editing keys.
+
+With `status-keys vi`, `Esc` enters vi command mode instead of closing the prompt, as in tmux, and `q`
+there closes it. A paste goes in at the cursor; a line end in it is `Enter`, and what follows is copy
+mode keys again.
 
 ### Copy Mode Goto Line Prompt
 
@@ -4675,10 +4695,14 @@ open the copy mode keys are inactive.
 
 | Key | Action |
 |-----|--------|
-| Any character | Append to the line number |
-| `Backspace` | Delete the last character |
+| Any character | Insert at the cursor |
+| The editing keys of the search prompt | Move and delete as there |
+| `Up` / `Down` | Recall the line numbers given before |
 | `Enter` | Move the view to that line |
-| `Esc` | Cancel and leave the view where it was |
+| `Esc` / `Ctrl+c` / `Ctrl+g` | Cancel and leave the view where it was |
+
+tmux's goto line prompt walks the command history, which psmux keeps in the client; this prompt runs
+in the server and keeps a history of its own.
 
 What the number counts follows `copy-mode-line-numbers`, so it always matches the gutter on screen:
 
@@ -6195,7 +6219,7 @@ This is the reference for the commands **psmux itself** accepts and the flags **
 
 **`-t` is global at the CLI.** psmux scans the whole command line for `-t <target>` before the command name is even dispatched, so `psmux -t work:1 kill-pane` and `psmux kill-pane -t work:1` both work even for commands whose own parser ignores `-t`.
 
-**Combined short flags** are expanded for `new-session` (`-As main` is `-A -s main`), for `set-option` and `show-options` (`-ga`, `-gu`, `-gq`), for `set-hook` (`-ga`, `-ug`), for `set-buffer` (`-ab NAME`, `-bNAME`, `-nNEW`), for `choose-tree` (`-Zs`) and for the config file forms of `if-shell` (`-bF`, `-Fb`). Elsewhere flags must be given separately.
+**Combined short flags** are expanded for `new-session` (`-As main` is `-A -s main`), for `set-option` and `show-options` (`-ga`, `-gu`, `-gq`), for `set-hook` (`-ga`, `-ug`), for `set-buffer` (`-ab NAME`, `-bNAME`, `-nNEW`), for `choose-tree` (`-Zs`), for `find-window` (`-Nr`) and for the config file forms of `if-shell` (`-bF`, `-Fb`). Elsewhere flags must be given separately.
 
 ## Complete command table
 
@@ -6223,7 +6247,7 @@ This is the reference for the commands **psmux itself** accepts and the flags **
 | `display-popup` | `popup` | `BCEKNkb:c:d:e:h:s:S:t:T:w:x:y:` | CLI, SRV, CFG |
 | `dump-layout` | *(none)* | none | SRV |
 | `dump-state` | `dump` | none | CLI, SRV, CTL |
-| `find-window` | `findw` | none that take effect | CLI, SRV, CFG |
+| `find-window` | `findw` | `CiNrTt:` | CLI, SRV, CFG |
 | `has-session` | `has` | `t:` | CLI, SRV, CFG, CTL |
 | `if-shell` | `if` | `bFt:` | CLI, SRV, CFG |
 | `join-pane` | `joinp` | `dhvs:t:` | CLI, SRV, CFG |
@@ -6442,8 +6466,11 @@ Five mouse wire commands are an exception and are genuinely usable for scripting
 - The target window enters manual sizing; later client viewport changes do not overwrite it.
 
 **find-window** (`findw`)
-- The first positional argument is the search pattern. That is the only thing that has an effect.
-- Accepted but ignored: `-C`, `-N`, `-T`, `-i`, `-r`, `-Z`, `-t`
+- Lists the windows, one `index: name []` line each, that have a pane matching the pattern. tmux opens the window tree filtered to them instead.
+- Boolean: `-C` (match the visible text), `-N` (match the window name), `-T` (match the pane title), `-i` (ignore case), `-r` (the pattern is a regular expression). Without `-C`, `-N` or `-T` all three are matched, as in tmux.
+- Without `-r` the pattern may hold the wildcards `*` and `?`, and matches anywhere in the text. A pattern of several words is one quoted argument.
+- Value: `-t` (target; its session is the one searched)
+- Accepted but ignored: `-Z`
 
 **respawn-window** (`respawnw`)
 - Boolean: `-k`
