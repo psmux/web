@@ -1,5 +1,5 @@
 {
-  "stars": 4034,
+  "stars": 4050,
   "forks": 286,
   "contributors": 58,
   "topContributors": [
@@ -7,7 +7,7 @@
       "login": "psmux",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52248669?v=4",
       "url": "https://github.com/psmux",
-      "contributions": 2747
+      "contributions": 2750
     },
     {
       "login": "tanaeakihiko",
@@ -76,8 +76,8 @@
       "contributions": 9
     }
   ],
-  "issues": 43,
-  "companiesRepresented": 666,
+  "issues": 51,
+  "companiesRepresented": 672,
   "topCompanies": [
     {
       "name": "Microsoft",
@@ -342,6 +342,10 @@
       "logoUrl": "https://www.google.com/s2/favicons?domain=psychoflowstudio.com&sz=128"
     },
     {
+      "name": "Pandore Associates",
+      "count": 1
+    },
+    {
       "name": "loanDepot",
       "count": 1,
       "logoUrl": "https://www.google.com/s2/favicons?domain=loandepot.com&sz=128"
@@ -474,7 +478,8 @@
     },
     {
       "name": "NestLab Tech",
-      "count": 1
+      "count": 1,
+      "logoUrl": "https://www.google.com/s2/favicons?domain=nestlabtech.com&sz=128"
     },
     {
       "name": "WWPP",
@@ -531,13 +536,9 @@
       "count": 1,
       "logo": "visa",
       "logoUrl": "https://cdn.simpleicons.org/visa/ffffff"
-    },
-    {
-      "name": "Wiener lab.",
-      "count": 1
     }
   ],
-  "universities": 92,
+  "universities": 94,
   "topUniversities": [
     {
       "name": "Tongji University",
@@ -872,6 +873,12 @@
     },
     {
       "name": "Posts and Telecommunications Institute of Technology HCM Branch"
+    },
+    {
+      "name": "Shandong University"
+    },
+    {
+      "name": "Iowa State University"
     }
   ],
   "starHistory": [
@@ -913,26 +920,26 @@
     },
     {
       "month": "2026-09",
-      "total": 3544
+      "total": 3543
     },
     {
       "month": "2026-10",
-      "total": 3755
+      "total": 3754
     },
     {
       "month": "2026-11",
-      "total": 3904
+      "total": 3903
     },
     {
       "month": "2026-12",
-      "total": 4034
+      "total": 4050
     }
   ],
   "notableUsers": [
     {
       "login": "ardalis",
       "name": "Steve \"Ardalis\" Smith",
-      "followers": 9917,
+      "followers": 9921,
       "title": "Software developer, training, architect with over 25 years of experience. Parallel entrepreneur. Cofounded NimblePros w/",
       "company": "NimblePros",
       "highlight": true
@@ -940,7 +947,7 @@
     {
       "login": "jeffersongoncalves",
       "name": "Jefferson Gonçalves",
-      "followers": 6308,
+      "followers": 6326,
       "title": "Full Stack PHP Developer | Filament | Laravel | Livewire | Go | Rust | Alpine.js | Tailwind CSS",
       "company": "",
       "highlight": true
@@ -948,7 +955,7 @@
     {
       "login": "Yeachan-Heo",
       "name": "Bellman",
-      "followers": 4864,
+      "followers": 4870,
       "title": "Algo Trader / Bloated AI Slop Creator\r",
       "company": "Layoff-Labs",
       "highlight": false
@@ -956,7 +963,7 @@
     {
       "login": "pcaversaccio",
       "name": "sudo rm -rf --no-preserve-root /",
-      "followers": 2206,
+      "followers": 2209,
       "title": "𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐨𝐧 𝐰𝐡𝐚𝐭'𝐬 𝐧𝐞𝐱𝐭.",
       "company": "",
       "highlight": false
@@ -964,7 +971,7 @@
     {
       "login": "dsherret",
       "name": "David Sherret",
-      "followers": 2136,
+      "followers": 2147,
       "title": "Prev @denoland",
       "company": "",
       "highlight": false
@@ -972,7 +979,7 @@
     {
       "login": "cheeaun",
       "name": "Chee Aun",
-      "followers": 1916,
+      "followers": 1917,
       "title": "Product-first Front-end Engineer. Interested in design, dataviz, maps, public transport & stickers.",
       "company": "Unemployed since Jul'22",
       "highlight": false
@@ -980,7 +987,7 @@
     {
       "login": "mehdihadeli",
       "name": "Mehdi Hadeli",
-      "followers": 1597,
+      "followers": 1596,
       "title": "Software Architect | OSS Contributor | AI Engineer | Microsoft MVP 💙",
       "company": "",
       "highlight": false
@@ -988,7 +995,7 @@
     {
       "login": "tarikguney",
       "name": "Tarik Guney",
-      "followers": 1426,
+      "followers": 1425,
       "title": "Principal Engineering Manager at @microsoft",
       "company": "microsoft",
       "highlight": false
@@ -1012,7 +1019,7 @@
     {
       "login": "sigma7863",
       "name": "Sigma",
-      "followers": 907,
+      "followers": 900,
       "title": "HighScool Student・Vibe Coder\r",
       "company": "N-highschool",
       "highlight": false
@@ -1028,7 +1035,7 @@
     {
       "login": "MilleniumSpark",
       "name": "MilleniumSpark",
-      "followers": 849,
+      "followers": 841,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1036,7 +1043,7 @@
     {
       "login": "lovejiuwu",
       "name": "久雾",
-      "followers": 768,
+      "followers": 770,
       "title": "GitHub Developer",
       "company": "",
       "highlight": false
@@ -1060,7 +1067,7 @@
     {
       "login": "yuiseki",
       "name": "yuiseki",
-      "followers": 748,
+      "followers": 747,
       "title": "Product manager & Software engineer",
       "company": "Geolonia",
       "highlight": false
@@ -1074,12 +1081,12 @@
       "highlight": false
     }
   ],
-  "ecosystemRepos": 46,
+  "ecosystemRepos": 47,
   "ecosystemProjects": [
     {
       "name": "termote",
       "author": "lamngockhuong",
-      "stars": 86,
+      "stars": 87,
       "description": "Self-hosted PWA to control Claude Code, Codex, GitHub Copilot or any terminal from your phone or desktop. Single Go binary streaming tmux/psmux/Herdr sessions to xterm.js, native or in a container.",
       "category": "claude-code"
     },
@@ -1291,35 +1298,38 @@
     {
       "repo": "ThomasMichon/copilot-extensions",
       "issues": [
+        "#17988",
         "#17224",
         "#16387",
-        "#17654",
+        "#17842",
+        "#17801",
+        "#13785",
+        "#13781",
         "#15138",
-        "#15309",
+        "#13784",
         "#14053",
+        "#15309",
+        "#10945",
         "#4102",
-        "#17558",
-        "#4564",
         "#10946",
+        "#4564",
         "#13050",
         "#2830",
-        "#10945",
         "#11559",
         "#2619",
-        "#16256",
         "#10879",
-        "#16200",
+        "#16256",
         "#10627",
+        "#16200",
         "#16273",
         "#13062",
         "#10841",
         "#10836",
         "#10833",
         "#6266",
-        "#8490",
-        "#5898"
+        "#8490"
       ],
-      "context": "agent-bridge: report orphaned PSMux CLI heads after Windows hibernate-resume"
+      "context": "agent-worktrees: align has_mux_session_named with diagnostic PSMux observation and structured pane-create/handoff-cutover errors"
     },
     {
       "repo": "takushio2525/tako",
@@ -1332,13 +1342,12 @@
         "#1886",
         "#2941",
         "#519",
-        "#842",
         "#937",
-        "#1594",
+        "#842",
         "#647",
+        "#1594",
         "#628",
-        "#730",
-        "#1538"
+        "#730"
       ],
       "context": "[調査][Windows] 器（psmux）のペインは tako が渡す PATH を継がない（psmux 同梱の portable-pty がレジストリの Path で置き換える）"
     },
@@ -1359,35 +1368,6 @@
       "context": "Windows psmux_smoke official_llxprt launch intermittently times out in new-session -d"
     },
     {
-      "repo": "mvschwarz/openrig",
-      "issues": [
-        "#5632",
-        "#5572",
-        "#5574",
-        "#5570",
-        "#5630",
-        "#88",
-        "#5628",
-        "#5578",
-        "#5603",
-        "#5576"
-      ],
-      "context": "Windows: `rig seat set-runtime` can't switch a seat that runs on psmux"
-    },
-    {
-      "repo": "the9ball/.dotfiles",
-      "issues": [
-        "#201",
-        "#325",
-        "#278",
-        "#265",
-        "#308",
-        "#185",
-        "#214"
-      ],
-      "context": "psmuxの貼り付け検出・Escape待ち時間設定をchezmoiで管理する"
-    },
-    {
       "repo": "anthropics/claude-code",
       "issues": [
         "#117312",
@@ -1398,6 +1378,18 @@
         "#80569"
       ],
       "context": "[BUG] [Regression] 2.1.346 turns off tmux teammate panes under psmux (Windows) via new POSIX default-shell check; works through 2.1.341"
+    },
+    {
+      "repo": "the9ball/.dotfiles",
+      "issues": [
+        "#201",
+        "#325",
+        "#278",
+        "#265",
+        "#308",
+        "#185"
+      ],
+      "context": "psmuxの貼り付け検出・Escape待ち時間設定をchezmoiで管理する"
     },
     {
       "repo": "libtmux/libtmux-cxx",
@@ -1428,6 +1420,16 @@
         "#252"
       ],
       "context": "Zellij backend natively on Windows"
+    },
+    {
+      "repo": "mvschwarz/openrig",
+      "issues": [
+        "#88",
+        "#5628",
+        "#5603",
+        "#5576"
+      ],
+      "context": "Windows: `rig seat set-runtime` can't switch a seat that runs on psmux"
     },
     {
       "repo": "receptron/mulmoterminal",
@@ -1572,7 +1574,7 @@
       "lat": 35.9,
       "lng": 104.2,
       "label": "China",
-      "detail": "85 developers · Ke, erasin.wang, Home",
+      "detail": "86 developers · Ke, erasin.wang, Home",
       "size": "lg",
       "country": "China",
       "continent": "Asia"
@@ -1600,7 +1602,7 @@
       "lat": 31.2,
       "lng": 121.5,
       "label": "Shanghai",
-      "detail": "37 developers · Microsoft, Tongji University, 中国科学院数字生命研究所",
+      "detail": "36 developers · Microsoft, Tongji University, 中国科学院数字生命研究所",
       "size": "lg",
       "country": "China",
       "continent": "Asia",
@@ -1628,7 +1630,7 @@
       "lat": 39.8,
       "lng": -98.6,
       "label": "United States",
-      "detail": "34 developers · Blue Shark Friends, borggames, PLC PRODUCE INC",
+      "detail": "35 developers · Blue Shark Friends, borggames, PLC PRODUCE INC",
       "size": "lg",
       "country": "United States",
       "continent": "North America"
@@ -1637,7 +1639,7 @@
       "lat": -14.2,
       "lng": -51.9,
       "label": "Brazil",
-      "detail": "33 developers · Software Engineer, Personal, Grupo Planning",
+      "detail": "34 developers · Software Engineer, Personal, Grupo Planning",
       "size": "lg",
       "country": "Brazil",
       "continent": "South America"
@@ -1737,13 +1739,14 @@
       "continent": "Europe"
     },
     {
-      "lat": 41.9,
-      "lng": 12.5,
-      "label": "Italy",
-      "detail": "17 developers · Six Degrees Consulting, Vaimoo, DotSp",
+      "lat": 55.8,
+      "lng": 37.6,
+      "label": "Moscow",
+      "detail": "17 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
       "size": "lg",
-      "country": "Italy",
-      "continent": "Europe"
+      "country": "Russia",
+      "continent": "Europe",
+      "color": "#fbbf24"
     },
     {
       "lat": 37.4,
@@ -1755,23 +1758,13 @@
       "continent": "North America"
     },
     {
-      "lat": 30.6,
-      "lng": -96.3,
-      "label": "Texas",
-      "detail": "16 developers · energyworldnet, Trading & Commodities, Nutiliti",
+      "lat": 41.9,
+      "lng": 12.5,
+      "label": "Italy",
+      "detail": "16 developers · Six Degrees Consulting, Vaimoo, DotSp",
       "size": "lg",
-      "country": "United States",
-      "continent": "North America"
-    },
-    {
-      "lat": 55.8,
-      "lng": 37.6,
-      "label": "Moscow",
-      "detail": "16 developers · ОКОЛО Маркет, Diasoft, Vysokovsky Graduate School of Urbanism + SPEM Lab, HSE University",
-      "size": "lg",
-      "country": "Russia",
-      "continent": "Europe",
-      "color": "#fbbf24"
+      "country": "Italy",
+      "continent": "Europe"
     },
     {
       "lat": 40.4,
@@ -1796,10 +1789,19 @@
       "lat": 50.1,
       "lng": 14.4,
       "label": "Prague",
-      "detail": "15 developers · Fine, Altap, Jaroslav Urbánek, TV NOVA",
+      "detail": "15 developers · Fine, Altap, Jaroslav Urbánek, CrumbForge",
       "size": "lg",
       "country": "Czechia",
       "continent": "Europe"
+    },
+    {
+      "lat": 30.6,
+      "lng": -96.3,
+      "label": "Texas",
+      "detail": "15 developers · energyworldnet, Trading & Commodities, Nutiliti",
+      "size": "lg",
+      "country": "United States",
+      "continent": "North America"
     },
     {
       "lat": 56.1,
@@ -1857,6 +1859,15 @@
       "continent": "Europe"
     },
     {
+      "lat": 48.9,
+      "lng": 2.3,
+      "label": "Paris",
+      "detail": "13 developers · Pandore Associates, Guerbet, Cellenza",
+      "size": "lg",
+      "country": "France",
+      "continent": "Europe"
+    },
+    {
       "lat": -23.5,
       "lng": -46.6,
       "label": "Sao Paulo",
@@ -1881,15 +1892,6 @@
       "detail": "12 developers · EmbarkStudios, Tradera AB, bullfinch-se",
       "size": "lg",
       "country": "Sweden",
-      "continent": "Europe"
-    },
-    {
-      "lat": 48.9,
-      "lng": 2.3,
-      "label": "Paris",
-      "detail": "12 developers · Guerbet, Cellenza, School",
-      "size": "lg",
-      "country": "France",
       "continent": "Europe"
     },
     {
@@ -2011,5 +2013,5 @@
   "countries": 47,
   "continents": 6,
   "latestVersion": "3.4.0",
-  "lastUpdated": "2026-12-28T15:51:16Z"
+  "lastUpdated": "2026-12-31T14:02:31Z"
 }
